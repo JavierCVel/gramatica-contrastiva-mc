@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("gc-color-scheme") ?? "light dark";
+    } catch (_) {}
+  </script>
+  <title>Gramática Contrastiva — Práctica Multiple Choice (105 preguntas)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      /* Raw light/dark tokens */
+      --bg-light: #f6f5f1;
+      --bg-dark: #12151a;
+      --surface-light: #ffffff;
+      --surface-dark: #1a1f27;
+      --surface-alt-light: #efede6;
+      --surface-alt-dark: #232a35;
+      --border-light: #dcd8cd;
+      --border-dark: #323c4a;
+      --text-light: #1e2329;
+      --text-dark: #eef1f6;
+      --muted-light: #5c6470;
+      --muted-dark: #a2adbd;
+
+      /* Brand & semantic tokens (>= 3:1 contrast in both modes) */
+      --brand-light: #2b4c7e;
+      --brand-dark: #7aa7f7;
+      --brand-bg-light: #e8effa;
+      --brand-bg-dark: #1d2c44;
+      --brand-text-light: #ffffff;
+      --brand-text-dark: #0f1724;
+
+      --ok-light: #166534;
+      --ok-dark: #6ee7a0;
+      --ok-bg-light: #eaf8ef;
+      --ok-bg-dark: #132c1f;
+      --ok-border-light: #7bc99a;
+      --ok-border-dark: #2a6a46;
+
+      --err-light: #9f1239;
+      --err-dark: #fda4af;
+      --err-bg-light: #fdf0f3;
+      --err-bg-dark: #351621;
+      --err-border-light: #e58ca1;
+      --err-border-dark: #7c2940;
+
+      --warn-light: #92400e;
+      --warn-dark: #fcd34d;
+      --warn-bg-light: #fef7e6;
+      --warn-bg-dark: #302510;
+
+      /* Fallbacks for browsers without light-dark() */
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --border: var(--border-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --brand: var(--brand-light);
+      --brand-bg: var(--brand-bg-light);
+      --brand-text: var(--brand-text-light);
+      --ok: var(--ok-light);
+      --ok-bg: var(--ok-bg-light);
+      --ok-border: var(--ok-border-light);
+      --err: var(--err-light);
+      --err-bg: var(--err-bg-light);
+      --err-border: var(--err-border-light);
+      --warn: var(--warn-light);
+      --warn-bg: var(--warn-bg-light);
+
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --border: var(--border-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --brand: var(--brand-dark);
+        --brand-bg: var(--brand-bg-dark);
+        --brand-text: var(--brand-text-dark);
+        --ok: var(--ok-dark);
+        --ok-bg: var(--ok-bg-dark);
+        --ok-border: var(--ok-border-dark);
+        --err: var(--err-dark);
+        --err-bg: var(--err-bg-dark);
+        --err-border: var(--err-border-dark);
+        --warn: var(--warn-dark);
+        --warn-bg: var(--warn-bg-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --brand: light-dark(var(--brand-light), var(--brand-dark));
+        --brand-bg: light-dark(var(--brand-bg-light), var(--brand-bg-dark));
+        --brand-text: light-dark(var(--brand-text-light), var(--brand-text-dark));
+        --ok: light-dark(var(--ok-light), var(--ok-dark));
+        --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
+        --ok-border: light-dark(var(--ok-border-light), var(--ok-border-dark));
+        --err: light-dark(var(--err-light), var(--err-dark));
+        --err-bg: light-dark(var(--err-bg-light), var(--err-bg-dark));
+        --err-border: light-dark(var(--err-border-light), var(--err-border-dark));
+        --warn: light-dark(var(--warn-light), var(--warn-dark));
+        --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      accent-color: var(--brand);
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .brand-block h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-block .sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .pill-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pill-btn[aria-pressed="true"] {
+      background: var(--brand);
+      color: var(--brand-text);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.42rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-text);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      background: var(--brand);
+    }
+
+    .btn-danger {
+      color: var(--err);
+      border-color: var(--err-border);
+    }
+
+    /* Settings disclosure panel */
+    .settings-menu {
+      position: relative;
+    }
+
+    .settings-menu > summary {
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .settings-menu > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .settings-panel {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.45rem);
+      width: min(280px, calc(100vw - 1.5rem));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      padding: 0.9rem 1rem;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .settings-panel fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .settings-panel legend {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .settings-panel label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    /* Main layout */
+    .layout {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 285px minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .sidebar-drawer > summary {
+      display: none;
+      list-style: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.25rem 0.1rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .sidebar-drawer > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        padding: 0.65rem 0.9rem;
+      }
+      .brand-block h1 {
+        font-size: 1rem;
+      }
+      .brand-block .sub {
+        display: none;
+      }
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 0.75rem;
+        gap: 0.85rem;
+      }
+      .sidebar {
+        position: static !important;
+        max-height: none;
+        padding: 0.7rem 0.85rem;
+      }
+      .sidebar-drawer > summary {
+        display: flex;
+      }
+      .sidebar-drawer[open] > summary {
+        margin-bottom: 0.65rem;
+      }
+      .q-card {
+        padding: 0.95rem 0.95rem;
+      }
+      .opt-label {
+        padding: 0.75rem 0.8rem;
+        min-height: 44px;
+      }
+      .btn, .pill-btn {
+        min-height: 38px;
+      }
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 4.7rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 5.8rem);
+      overflow-y: auto;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .nav-section-title {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0.85rem 0 0.35rem 0.35rem;
+    }
+
+    .nav-section-title:first-of-type {
+      margin-top: 0.25rem;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+      padding: 0.48rem 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 2px;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .nav-btn[aria-current="true"] {
+      background: var(--brand-bg);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .nav-btn .label-txt {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-badge {
+      flex-shrink: 0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+
+    .nav-btn[aria-current="true"] .nav-badge {
+      background: var(--brand);
+      color: var(--brand-text);
+    }
+
+    .nav-badge.has-err {
+      background: var(--err-bg);
+      color: var(--err);
+    }
+
+    /* Main content area */
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .stats-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .stats-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .stats-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .stats-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .chip {
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .chip.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .chip.err {
+      background: var(--err-bg);
+      color: var(--err);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    progress {
+      width: 100%;
+      height: 10px;
+    }
+
+    .progress-pct {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 3ch;
+      text-align: right;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    /* Question card */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .q-card.state-correct {
+      border-color: var(--ok-border);
+    }
+
+    .q-card.state-wrong {
+      border-color: var(--err-border);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .q-tag {
+      background: var(--brand-bg);
+      color: var(--brand);
+      font-weight: 700;
+      padding: 0.14rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .q-multi-tag {
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-weight: 700;
+      padding: 0.14rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .q-instruction {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      border-left: 3px solid var(--brand);
+    }
+
+    .q-prompt {
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .q-prompt p {
+      margin: 0 0 0.45rem 0;
+    }
+
+    .q-prompt p:last-child {
+      margin-bottom: 0;
+    }
+
+    .q-prompt u {
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--brand);
+      font-weight: 600;
+    }
+
+    .options-fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      font-size: 0.93rem;
+    }
+
+    .opt-label:hover {
+      border-color: var(--brand);
+    }
+
+    .opt-label input {
+      margin-top: 0.25rem;
+      flex-shrink: 0;
+      width: 1.05rem;
+      height: 1.05rem;
+      cursor: pointer;
+    }
+
+    .opt-letter {
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .opt-text {
+      flex: 1;
+    }
+
+    .opt-label.opt-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    .opt-label.opt-correct .opt-letter {
+      color: var(--ok);
+    }
+
+    .opt-label.opt-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+    }
+
+    .opt-label.opt-wrong .opt-letter {
+      color: var(--err);
+    }
+
+    .opt-label.opt-missed {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      border-style: dashed;
+    }
+
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .q-feedback {
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .q-feedback.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+    }
+
+    .q-feedback.err {
+      background: var(--err-bg);
+      color: var(--err);
+      border: 1px solid var(--err-border);
+    }
+
+    .q-feedback .fb-extra {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .one-by-one-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.7rem 1rem;
+    }
+
+    /* Fallback for older browsers without accent-color */
+    @supports not (accent-color: auto) {
+      progress {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        border: none;
+        background: var(--surface-alt);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      progress::-webkit-progress-bar {
+        background-color: var(--surface-alt);
+      }
+      progress::-webkit-progress-value {
+        background-color: var(--brand);
+      }
+      progress::-moz-progress-bar {
+        background-color: var(--brand);
+      }
+      .opt-label input.fallback-ctrl {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+      .opt-label {
+        position: relative;
+        padding-left: 2.4rem;
+      }
+      .opt-label input.fallback-ctrl + span::before {
+        content: "";
+        position: absolute;
+        left: 0.8rem;
+        top: 0.9rem;
+        width: 1.05rem;
+        height: 1.05rem;
+        border: 2px solid var(--border);
+        background: var(--surface);
+        border-radius: 3px;
+        box-sizing: border-box;
+      }
+      .opt-label input[type="radio"].fallback-ctrl + span::before {
+        border-radius: 50%;
+      }
+      .opt-label input.fallback-ctrl:focus-visible + span::before {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+      .opt-label input.fallback-ctrl:checked + span::before {
+        background: var(--brand);
+        border-color: var(--brand);
+      }
+      .opt-label input[type="checkbox"].fallback-ctrl:checked + span::after {
+        content: "✓";
+        position: absolute;
+        left: 0.98rem;
+        top: 0.78rem;
+        color: var(--brand-text);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+      .opt-label input[type="radio"].fallback-ctrl:checked + span::after {
+        content: "";
+        position: absolute;
+        left: 1.07rem;
+        top: 1.17rem;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--brand-text);
+      }
+    }
+
+    @media print {
+      .topbar, .sidebar, .toolbar, .one-by-one-nav, .q-footer {
+        display: none !important;
+      }
+      .layout {
+        display: block;
+        padding: 0;
+      }
+      .q-card {
+        break-inside: avoid;
+        box-shadow: none;
+        margin-bottom: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-block">
+      <h1>Gramática Contrastiva — Multiple Choice</h1>
+      <span class="sub">105 preguntas verificadas (Final Nov 2026, Parciales 1 y 2, Mock y Unidades 1–6)</span>
+    </div>
+    <div class="topbar-actions">
+      <div class="pill-group" role="group" aria-label="Modo de estudio">
+        <button type="button" class="pill-btn" id="mode-practice" aria-pressed="true">Práctica</button>
+        <button type="button" class="pill-btn" id="mode-study" aria-pressed="false">Ver respuestas</button>
+      </div>
+      <div class="pill-group" role="group" aria-label="Vista">
+        <button type="button" class="pill-btn" id="view-list" aria-pressed="true">Lista</button>
+        <button type="button" class="pill-btn" id="view-card" aria-pressed="false">Una por vez</button>
+      </div>
+      <details class="settings-menu" id="settings-menu">
+        <summary class="btn">Ajustes</summary>
+        <div class="settings-panel">
+          <fieldset>
+            <legend>Tema</legend>
+            <label>
+              <input type="radio" name="theme" value="system">
+              <span id="theme-system-label">Sistema</span>
+            </label>
+            <label>
+              <input type="radio" name="theme" value="light">
+              <span>Claro</span>
+            </label>
+            <label>
+              <input type="radio" name="theme" value="dark">
+              <span>Oscuro</span>
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>Opciones de práctica</legend>
+            <label>
+              <input type="checkbox" id="opt-instant" checked>
+              <span>Corregir al instante (opción única)</span>
+            </label>
+            <label>
+              <input type="checkbox" id="opt-shuffle-q">
+              <span>Mezclar orden de preguntas</span>
+            </label>
+            <label>
+              <input type="checkbox" id="opt-shuffle-o">
+              <span>Mezclar orden de opciones</span>
+            </label>
+          </fieldset>
+          <button type="button" class="btn btn-danger" id="btn-reset-all">Borrar todo mi progreso</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Filtros y cuestionarios">
+      <details class="sidebar-drawer" id="sidebar-drawer" open>
+        <summary>
+          <span id="drawer-label">Elegir cuestionario / Buscar</span>
+          <span class="nav-badge" aria-hidden="true">▾</span>
+        </summary>
+        <label for="search-input" class="sr-only">Buscar preguntas por palabra clave</label>
+        <input type="search" id="search-input" class="search-box" placeholder="Buscar tema (ej. telicity, se, gerundio)...">
+        <nav id="sidebar-nav"></nav>
+      </details>
+    </aside>
+
+    <main class="main-col">
+      <section class="stats-card" aria-live="polite">
+        <div class="stats-top">
+          <h2 class="stats-title" id="current-title">Todas las preguntas</h2>
+          <div class="stats-chips" id="stats-chips"></div>
+        </div>
+        <div class="progress-wrap">
+          <progress id="progress-bar" max="100" value="0" aria-label="Progreso del filtro actual"></progress>
+          <span class="progress-pct" id="progress-pct">0%</span>
+        </div>
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <button type="button" class="btn" id="btn-reshuffle" hidden>Mezclar de nuevo</button>
+            <button type="button" class="btn" id="btn-reset-view">Reiniciar estas preguntas</button>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="btn" id="btn-print">Imprimir / PDF</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="one-by-one-top" class="one-by-one-nav" hidden>
+        <button type="button" class="btn" id="btn-prev">← Anterior</button>
+        <span id="card-counter" style="font-size:0.88rem;font-weight:700;"></span>
+        <button type="button" class="btn btn-primary" id="btn-next">Siguiente →</button>
+      </div>
+
+      <section id="questions-container" aria-label="Listado de preguntas"></section>
+    </main>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "quizId": "final-nov-2026", "quizTitle": "Final Nov 2026 (MC)", "group": "Exámenes", "num": 1, "instruction": "", "promptHtml": "<p>Considering the principles of plain language, examine the sentence \"The travel guide offers advice on packing efficiently, how to save money, and choosing safe accommodation\", and choose the correct option below:<\/p>", "options": ["The sentence presents a problem of cohesion because the coordinated elements lack explicit linguistic devices establishing a relationship between them.", "The sentence presents a problem of acceptability because the coordinated elements lack syntactic parallelism, making the information more difficult to process.", "The sentence presents a problem of readability because it has multiple embedded gerundial clauses, which are incompatible with plain-language principles.", "The sentence presents a problem of grammaticality because English does not allow a gerundial clause to be the object of a preposition."], "correct": [1], "multi": false, "feedback": ""}, {"id": 2, "quizId": "final-nov-2026", "quizTitle": "Final Nov 2026 (MC)", "group": "Exámenes", "num": 2, "instruction": "", "promptHtml": "<p>Consider the NP “un traductor” in sentence a) “Buscamos un traductor que tenga experiencia en traducción jurídica” and b) “Buscamos a un traductor de nuestro equipo que revisó el contrato ayer” and choose the correct option below:<\/p>", "options": ["The NP has definite, non-specific and non-generic reference in (a) and indefinite specific and non-generic reference in (b).", "The NP has indefinite, non-specific and non-generic reference in (a) and indefinite specific and non-generic reference in (b).", "The NP has indefinite, specific and non-generic reference in (a) and indefinite, non-specific and non-generic reference in (b).", "The NP has indefinite general reference in (a) and indefinite particular and non-generic reference in (b)."], "correct": [1], "multi": false, "feedback": ""}, {"id": 3, "quizId": "final-nov-2026", "quizTitle": "Final Nov 2026 (MC)", "group": "Exámenes", "num": 3, "instruction": "", "promptHtml": "<p>Considering the sentence “La realización de la inscripción al curso deberá efectuarse mediante la cumplimentación del formulario correspondiente” and its reformulation following the principles of plain language as “Para inscribirse en el curso, complete el formulario”, choose the correct option below:<\/p>", "options": ["The reformulation reduces lexical complexity by replacing specialized technical terminology with everyday vocabulary, without changing the grammatical structure.", "The reformulation improves information organization by dividing multiple independent instructions into separate sentences, in line with the principle of readability.", "The reformulation improves cohesion by replacing ambiguous pronominal references with explicit noun phrases, in line with the principle of clarity.", "The reformulation replaces nominalizations with verbal structures and reduces syntactic complexity, in line with the principles of clarity and concision."], "correct": [3], "multi": false, "feedback": ""}, {"id": 4, "quizId": "final-nov-2026", "quizTitle": "Final Nov 2026 (MC)", "group": "Exámenes", "num": 4, "instruction": "", "promptHtml": "<p>Considering the English excerpt \"The instructions are available online. Read carefully before starting\", and its possible renditions into Spanish as (1) \"Las instrucciones están disponibles en línea. Lea atentamente antes de comenzar\" / (2) \"Las instrucciones están disponibles en línea. Léalas atentamente antes de comenzar\", choose the correct option below:<\/p>", "options": ["English requires the omission of the direct object in imperative constructions, whereas Spanish requires its explicit realization through a non-pronominal noun phrase, as in rendition (2).", "English allows the omission of an anaphorically recoverable indirect object, whereas Spanish favors its explicit realization through a dative clitic, as in rendition (2).", "English allows the omission of an anaphorically recoverable direct object, whereas in Spanish there shouldn't be an object pronoun when the verb is intransitive, as in rendition (1).", "English allows the omission of an anaphorically recoverable direct object, whereas Spanish favors its explicit realization through an accusative clitic, as in rendition (2)."], "correct": [3], "multi": false, "feedback": ""}, {"id": 5, "quizId": "final-nov-2026", "quizTitle": "Final Nov 2026 (MC)", "group": "Exámenes", "num": 5, "instruction": "", "promptHtml": "<p>Consider the following English sentence and its three possible Spanish translations:<\/p><p>English source: When you work with incomplete information, you may reach the wrong conclusion.<\/p><p>1. Cuando se trabaja con información incompleta, se puede llegar a una conclusión equivocada.<\/p><p>2. Cuando uno trabaja con información incompleta, puede llegar a una conclusión equivocada.<\/p><p>3. Cuando trabajás con información incompleta, podés llegar a una conclusión equivocada.<\/p><p>Which option provides the most accurate contrastive analysis?<\/p>", "options": ["Translations 1 and 2 are adequate, since both avoid identifying a specific addressee through an impersonal or generic subject. Translation 3, however, is inadequate because the Spanish second-person singular necessarily retains deictic reference to the interlocutor.", "All three translations are adequate. They instantiate different Spanish resources for expressing generic human reference: impersonal se, the generic pronoun uno and a second-person singular construction with generalized reference. Their acceptability may vary according to register and discourse style.", "Translations 1 and 3 are adequate, since Spanish may express generic reference through either impersonal se or the second-person singular. Translation 2 is less adequate because uno includes the speaker in the generalization, whereas English generic you necessarily excludes the speaker.", "All three versions can receive a generic interpretation, but only translation 3 is structurally equivalent because it preserves a second-person syntactic subject. Translations 1 and 2 therefore constitute shifts that alter the referential meaning of the English sentence."], "correct": [1], "multi": false, "feedback": ""}, {"id": 6, "quizId": "final-nov-2026", "quizTitle": "Final Nov 2026 (MC)", "group": "Exámenes", "num": 6, "instruction": "", "promptHtml": "<p>Which option provides the most adequate Spanish translation and analysis of the following English construction?<\/p><p>She danced her feet sore.<\/p>", "options": ["Le dolían los pies cuando bailó, because English resultative constructions express a state that exists simultaneously with the event rather than one produced by it, which is properly reflected in Spanish by the time adverbial.", "Bailó hasta que le dolieron los pies, because the adjective \"sore\" functions as a depictive predicate that describes the state of the feet; Spanish adequately conveys this meaning through a redistribution of components.", "Bailó hasta que le dolieron los pies, because “sore” functions as a resultative predicate, whereas Spanish restructures the result through hasta que and represents the subject as affected through a dative clitic.", "Bailó con los pies doloridos, because “sore” functions as a depictive predicate that describes the state of her feet while the dancing event is taking place, which is adequately captured in Spanish by the adjective “doloridos”."], "correct": [2], "multi": false, "feedback": ""}, {"id": 7, "quizId": "final-nov-2026", "quizTitle": "Final Nov 2026 (MC)", "group": "Exámenes", "num": 7, "instruction": "", "promptHtml": "<p>Consider the following Spanish sentences, choose the correct option below:<\/p><p>a. Se rescataron tres pescadores durante la tormenta.<\/p><p>b. Se rescató a tres pescadores durante la tormenta.<\/p>", "options": ["Sentence (a) is an instance of a passive se construction in which “tres pescadores” functions as the syntactic subject, whereas sentence (b) contains an impersonal se construction in which “a tres pescadores” functions as the direct object.", "Both sentences are instances of impersonal se constructions, but sentence (a) shows plural agreement with the direct object.", "Sentence (a) is an instance of an impersonal se construction with an unspecified agent, whereas sentence (b) is an instance of a passive se construction with a singular syntactic subject.", "Both sentences are instances of passive se constructions, but sentence (b) marks the patient with the personal “a” because the referent is human."], "correct": [0], "multi": false, "feedback": ""}, {"id": 8, "quizId": "final-nov-2026", "quizTitle": "Final Nov 2026 (MC)", "group": "Exámenes", "num": 8, "instruction": "", "promptHtml": "<p>Consider the following English sentence and two possible Spanish translations.<\/p><p>The cruise ship sailed into the harbor at dawn.<\/p><p>Spanish translations:<\/p><p>a. El crucero entró en el puerto al amanecer.<\/p><p>b. El crucero navegó hacia el puerto al amanecer.<\/p><p>Now choose one of the options below.<\/p>", "options": ["Translation (a) is more adequate because it preserves the completed movement into the harbor while leaving Manner to be inferred from the nature of the moving entity. Path is backgrounded through its lexicalization in the verb root.", "Translation (b) is more adequate because it explicitly preserves Manner in the verb root and foregrounds Path through a directional prepositional phrase, thus retaining both semantic components of the source text.", "Translation (a) is less adequate because backgrounding Path in the verb root reduces the prominence of the destination, which should remain foregrounded to preserve the information packaging of the English sentence.", "Both translations are equally adequate because they convey movement toward the harbor, and the difference between entering a destination and moving in its direction does not significantly affect the representation of what unfolded in the event."], "correct": [0], "multi": false, "feedback": ""}, {"id": 9, "quizId": "final-nov-2026", "quizTitle": "Final Nov 2026 (MC)", "group": "Exámenes", "num": 9, "instruction": "", "promptHtml": "<p>Consider the following sentence and its proposed Spanish translation:<\/p><p>English source: The hikers scrambled down the rocky slope, across the stream, and into the forest.<\/p><p>Spanish translation: Los excursionistas descendieron con dificultad por la ladera rocosa, cruzaron el arroyo y entraron al bosque.<\/p><p>Which option provides the most accurate contrastive analysis?<\/p>", "options": ["English exploits clause compacting by combining several Path segments with a single Manner verb, whereas Spanish exploits clause chaining by expressing successive Path segments through separate finite verbs.", "Both languages exploit clause compacting because the successive Path segments form a single journey, although Spanish lexicalizes Path in separate verbs and English lexicalizes Manner in the main verb.", "English exploits clause chaining by combining several Path segments with a single Manner verb, whereas Spanish exploits clause compacting by expressing successive Path segments through separate verbs.", "Both languages exploit clause chaining because the successive Path segments describe different stages of a journey, although English expresses them through satellites and Spanish through separate verbs."], "correct": [0], "multi": false, "feedback": ""}, {"id": 10, "quizId": "final-nov-2026", "quizTitle": "Final Nov 2026 (MC)", "group": "Exámenes", "num": 10, "instruction": "", "promptHtml": "<p>Consider the English sentence:<\/p><p>English source: Key issues to be addressed by the CMTT are provided in the Terms of Reference.<\/p><p>Which option provides the most adequate Spanish rendition and accurate analysis?<\/p>", "options": ["Las cuestiones clave a abordar por el CMTT se incluyen en los términos de referencia, because noun + a + infinitive is the recommended Spanish equivalent of English passive infinitival postmodifiers, particularly when the agent is expressed.", "Las cuestiones clave para abordar por el CMTT se incluyen en los términos de referencia, because the English infinitive to be addressed is a purpose adjunct and para + infinitive preserves its passive voice, its deontic meaning and its postmodifying function.", "Las cuestiones clave abordadas por el CMTT se incluyen en los términos de referencia, because the Spanish past participle abordadas preserves the prospective time reference encoded by the English infinitive.", "Las cuestiones clave que abordará el CMTT se incluyen en los términos de referencia, because to be addressed by the CMTT is a passive infinitival clause postmodifying issues with prospective meaning. Spanish can avoid the common gallicism a + infinitive with a finite relative clause."], "correct": [3], "multi": false, "feedback": ""}, {"id": 11, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 1, "instruction": "", "promptHtml": "<p>Consider the NP \"un profesor\" in sentence a)\"Necesitamos un profesor que esté capacitado para impartir esta materia\" and b)\"Un profesor de la Facultad expuso en el Congreso\" and choose the correct option below:<\/p>", "options": ["The NP has indefinite, specific and non-generic reference in (a) and indefinite, non-specific and non-generic reference in (b)", "The NP has indefinite general reference in (a) and indefinite particular and non-generic reference in (b)", "The NP has indefinite, non-specific and non-generic reference in (a) and indefinite specific reference in (b)", "The NP has definite, non-specific and non-generic reference in (a) and indefinite specific reference in (b)"], "correct": [2], "multi": false, "feedback": ""}, {"id": 12, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 2, "instruction": "", "promptHtml": "<p>Considering the underlined noun phrase, choose the correct option below:<\/p><u>COVID-19 vaccines<\/u> protect people from getting COVID-19 and from getting more severe symptoms if they do get COVID-19.", "options": ["It’s best translated as “Las vacunas contra la covid-19”, because the preposition “contra” makes the relationship between the head noun “vacunas” and the noun phrase “la covid-19” explicit.", "It’s best translated as “Las vacunas covid-19”, because using an appositive noun for the translation of English noun+noun sequences is a highly frequent mechanism in Spanish.", "It’s best translated as “Las vacunas de covid-19”, because the preposition “de” can convey only one meaning and therefore the explicit relationship between modifier and head that we see in English is clearly maintained in Spanish.", "It’s best translated as “Las vacunas para prevenir el contagio de covid-19”, because the use of a verb in the modifier aligns with the typology of Spanish."], "correct": [0], "multi": false, "feedback": ""}, {"id": 13, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 3, "instruction": "", "promptHtml": "<p>Considering the sentence \"Se le colocarán gotas de anestesia con el fin de que no sienta dolor antes de la cirugía,\" and its reformulation following the principles of plain language as \"Antes de la cirugía, se le colocarán gotas anestésicas para que no sienta dolor\", choose the correct option below:<\/p>", "options": ["the reformulation clarifies an ambiguous/unclear interpretation and reduces lexical density in line with the principles of clarity and concision", "the reformulation reduces syntactic complexity by reducing the number of subordinate clauses, in line with the principle of concision", "the reformulation reduces the number of ideas to one main idea per sentence, in line with the principle of effective organization", "the reformulation clarifies agency, in line with the principles of clarity and reader-orientation"], "correct": [0], "multi": false, "feedback": ""}, {"id": 14, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 4, "instruction": "", "promptHtml": "<p>Considering the sentence \"There emerged several unexpected problems during the process\", choose the correct option below:<\/p>", "options": ["“There” functions as an adjunct introducing inversion.", "The postverbal NP functions as direct object.", "There is extraposition of a clausal subject.", "There is an existential \"there\" with an unaccusative verb."], "correct": [3], "multi": false, "feedback": ""}, {"id": 15, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 5, "instruction": "", "promptHtml": "<p>Considering the English excerpt \"This step is required. Complete before continuing\" and its possible renditions into Spanish as 1) \"Este paso es obligatorio. Complete antes de continuar\"/2) \"Este paso es obligatorio. Complételo antes de continuar\" choose the correct option below:<\/p>", "options": ["There is no explicit object in English because the verb “complete” is intransitive in the sentence at hand.", "There is an explicit object in English, whereas in Spanish both renditions (1) and (2) involve object omission.", "There is an implicit object recoverable from the cotext in English, whereas Spanish more frequently favors its explicit realization through the use of a clitic as in (2).", "There is an implicit object recoverable from the cotext in English, whereas Spanish tends to be less permissive regarding object omission as in (1)."], "correct": [2], "multi": false, "feedback": ""}, {"id": 16, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 6, "instruction": "", "promptHtml": "<p>Consider the following noun phrase appearing on a transcript of Universidad Nacional de San Luis: <em>Gestión Ambiental y Legislación<\/em>. Which is the most accurate translation into English?<\/p>", "options": ["\"Environmental Management and Law\", because \"gestión\" comes before \"legislación\" in the source fragment and the classifying adjective \"environmental\" modifies both head nouns.", "\"Management and Environment Law\", because \"ambiental\" is a classifying adjective best rendered into English by the noun \"Environment,\" given that nouns acting as modifiers have a classifying function.", "\"Law and Environmental Management\", in which the classifying adjective \"environmental\" only modifies \"management.\"", "\"Environmental Law and Management\", in which the position of the descriptive adjective \"environmental\" allows for a single interpretation: it only describes the noun “law.”"], "correct": [2], "multi": false, "feedback": ""}, {"id": 17, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 7, "instruction": "", "promptHtml": "<p>You are performing LPE on MT output for internal use. The translation contains a slightly awkward structure, but the meaning is clear. What is the most appropriate decision?<\/p>", "options": ["Rewrite the sentence to improve style.", "Leave the structure unchanged if intelligibility is not affected.", "Rewrite the paragraph following the principles of plain language.", "Replace every lexical choice that differs from the source text."], "correct": [1], "multi": false, "feedback": ""}, {"id": 18, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 8, "instruction": "", "promptHtml": "<p>Considering the sentence \"Se nos va\" in Spanish, and its possible renditions into English as (1) \"She’s dying\"/(2) \"We’re losing her\", choose the correct option below:<\/p>", "options": ["The clitic \"nos\" is not part of the argument structure of the verbal predicate, so rendition (1) is the correct one, as it keeps the subject with the semantic role of agent.", "The clitic \"nos\" is not part of the argument structure of the verbal predicate and has a reciprocal meaning expressing mutual interaction between participants.", "The clitic \"nos\" functions as a direct object, so rendition (2) is the correct one, as the referent is expressed through the pronoun \"her\" functioning as DO as well.", "The clitic \"nos\" denotes affectedness and speaker involvement, and rendition (2) better captures this expressive meaning."], "correct": [3], "multi": false, "feedback": ""}, {"id": 19, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 9, "instruction": "", "promptHtml": "<p>Considering the sentence \"The procedure consists in reviewing the application and then the approval of the final document\", choose the correct option below:<\/p>", "options": ["The sentence presents a problem of cohesion because the referent of \"document\" is ambiguous.", "The sentence presents a problem of readability because nominalization systematically reduces clarity in procedural discourse.", "The sentence presents a problem of grammaticality because English does not normally allow coordination between verbal and nominal structures.", "The sentence presents a problem of acceptability because the lack of parallel structure makes processing more difficult."], "correct": [3], "multi": false, "feedback": ""}, {"id": 20, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 10, "instruction": "", "promptHtml": "<p>Considering the sentence “Se continuará con el uso de las aulas virtuales de Mi Escuela Digital y las mismas serán un complemento de lo trabajado presencialmente.” and its plain language reformulation as “Se continuará usando las aulas virtuales de Mi Escuela Digital para complementar el trabajo presencial.”, choose the correct option below:<\/p>", "options": ["The second version restores verbal structure and eases the cognitive load on the readers.", "The first version includes nominalizations that reduce processing difficulty.", "The first version includes ambiguous reference chains and stylistically-dispreferred bureaucratic terminology (“las mismas”).", "The second version is clearer because it clarifies agency thus facilitating comprehension."], "correct": [0], "multi": false, "feedback": ""}, {"id": 21, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 11, "instruction": "", "promptHtml": "<p>Consider the sentences a) \"Se autorizaron los aumentos de precio\" and b) \"Se autorizó a los comerciantes a subir los precios\" and choose the correct option below:<\/p>", "options": ["in a) the NP \"los aumentos de precio\" performs the syntactic function of DO", "a) illustrates a case of passive “se” while b) is a case of impersonal “se”", "in b) the NP \"los comerciantes\" performs the syntactic function of subject", "a) illustrates a case of impersonal “se” while b) is a case of passive “se”"], "correct": [1], "multi": false, "feedback": ""}, {"id": 22, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 12, "instruction": "", "promptHtml": "<p>Considering the English sentence \"It is difficult to explain these regulations clearly\", and its corresponding rendition into Spanish as \"Es difícil explicar estas regulaciones con claridad\", choose the correct option below:<\/p>", "options": ["There is a null subject in English, and a clausal subject in Spanish.", "There is postponement in English, and a null subject in Spanish.", "There is an expletive pronoun in English, and a null subject in Spanish.", "There is extraposition in English, and a postverbal subject in Spanish."], "correct": [3], "multi": false, "feedback": ""}, {"id": 23, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 13, "instruction": "", "promptHtml": "<p>Considering the English sentence, \"The report on the situation of human rights in Iran was finally released\" and its translation as \"El informe sobre la situación de los derechos humanos en Irán fue finalmente publicado\", choose the best option below:<\/p>", "options": ["The translation includes a syntactic anglicism, a participial passive construction is used when it would be more frequent to find a “se” passive in Spanish.", "Two of the options are correct.", "The translation includes a syntactic anglicism which results in an ungrammatical construction in Spanish.", "In Spanish, the long NP that functions as direct object appears in initial position when it would be more natural to place it after the verb."], "correct": [0], "multi": false, "feedback": ""}, {"id": 24, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 14, "instruction": "", "promptHtml": "<p>Read the following transcript from a public hearing in the state of New York and choose the best option considering the underlined YOU:<\/p><em><p>Good afternoon. Thank you for joining us today. My name is Molly and I am your moderator for this public hearing.<\/p><p>[...]<\/p><p>Primarily, we are here to hear from you. So, after the presentation, any person in attendance will be given an opportunity to present oral or written statements.<\/p><p>[...]<\/p><p>If anyone has additional comments, <u>you can submit them by email<\/u> to (...).<\/p><\/em>", "options": ["In the underlined clause, “you” directly involves the interlocutor, and the clause is best translated as \"En caso de tener comentarios adicionales, pueden enviarlos por correo electrónico a [...] \".", "In the underlined clause, “you” directly involves the interlocutor, and the clause is best translated as En caso de tener comentarios adicionales, ustedes pueden enviarlos por correo electrónico a [...].", "In the underlined clause, “you” has first-person orientation, as the statement is grounded in experiential knowledge, thus, the clause is best translated as En caso de tener comentarios adicionales, uno puede enviarlos por correo electrónico a [...]", "In the underlined clause, “you” has general reference, thus, the clause is best translated as En caso de tener comentarios adicionales, la gente puede enviarlos por correo electrónico a [...]."], "correct": [0], "multi": false, "feedback": ""}, {"id": 25, "quizId": "parcial-1", "quizTitle": "Parcial 1 — Term Test 1", "group": "Exámenes", "num": 15, "instruction": "", "promptHtml": "<p>Consider the best translation for the underlined noun+noun sequence in the English sentence, “South Korean researchers developed a questionnaire to determine <u>adolescent smartphone addiction<\/u>” and choose the correct option below: <\/p>", "options": ["\"la adicción de los teléfonos inteligentes(A) entre los adolescentes(B)\", that is, in Spanish the head noun is followed by two modifying PPs.", "\"la adicción a los teléfonos inteligentes(A) por parte del adolescente(B)\", that is, in Spanish the head noun is followed by two complement PPs.", "\"la adicción a los teléfonos inteligentes(A) en los adolescentes(B)\", that is, in Spanish the head noun is followed by two PPs: a complement PP in (A), and a modifying PP in (B).", "\"la adicción a los teléfonos inteligentes(A) en los adolescentes(B)\", that is, in Spanish the head noun is followed by two PPs: a modifying PP in (A), and a complement PP in (B)."], "correct": [2], "multi": false, "feedback": ""}, {"id": 26, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 1, "instruction": "", "promptHtml": "<p>Given the sentence, “It is ordered that payment be made to this Court within 20 days” and its Spanish translation as “Se ordena que el pago se efectúe a este Tribunal dentro de un plazo de 20 días”, choose the correct option below:<\/p>", "options": ["In Spanish, the semantics of the predicate denoting a command in the subordinate clause triggers the use of subjunctive mood.", "English resorts to mandative subjunctive in an active formulaic subjunctive formulation, while Spanish resorts to a passive legal formulation and a “que” nominal clause.", "While English employs a bare infinitive form with directive meaning, Spanish uses a VP in present subjunctive.", "The two languages are pretty correspondent as they both employ VPs in subjunctive mood."], "correct": [3], "multi": false, "feedback": ""}, {"id": 27, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 2, "instruction": "", "promptHtml": "<p>Which option provides the most adequate Spanish translation and analysis of the following English construction?<\/p><p><em>He shouted himself hoarse.<\/em><\/p>", "options": ["\"Se quedó afónico y gritó\", because Spanish generally represents resultative constructions as two coordinated events, preserving the same temporal and causal relation as the English sentence.", "\"Gritó afónicamente\", because the English adjective “hoarse” functions as a manner expression and can therefore be translated by an adverb in Spanish.", "\"Se gritó a sí mismo afónico\", because the reflexive pronoun “se” directly reproduces the emphatic function of “himself”, while “afónico” describes the manner in which the activity took place.", "\"Gritó hasta quedarse afónico\", because English uses an affected reflexive object followed by a resultative predicate, whereas Spanish expresses this cause-effect relation through hasta + infinitive and a pronominal change-of-state verb."], "correct": [3], "multi": false, "feedback": ""}, {"id": 28, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 3, "instruction": "", "promptHtml": "<p>Which option provides the most adequate Spanish translation and analysis of the meaning contributed by \"up\"?<\/p><p>English source: <em>They used up the emergency supplies.<\/em><\/p>", "options": ["\"Agotaron los suministros de emergencia\", because \"up\" has an aspectual meaning of completeness: it indicates that the supplies were used in their entirety. Spanish naturally incorporates this meaning into the telic verb \"agotar\".", "\"Usaron arriba los suministros de emergencia\", because \"up\" retains its basic spatial meaning and therefore corresponds to the Spanish adverb \"arriba\".", "\"Usaron los suministros de emergencia\", because \"up\" merely reinforces the meaning of use and can be omitted in Spanish without any significant loss of meaning.", "\"Subieron los suministros de emergencia para usarlos\", because the construction describes the upward movement of the supplies followed by the activity of using them."], "correct": [0], "multi": false, "feedback": ""}, {"id": 29, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 4, "instruction": "", "promptHtml": "<p>Consider the following English fragment and its proposed Spanish translation:<\/p><p>English source: <em>Guidance outlining the structures and processes through which local partners in England should work together to reduce drug-related harm <\/em><\/p><p>Proposed translation: <em>Orientaciones describiendo las estructuras y los procesos mediante los cuales las entidades locales de Inglaterra deben colaborar para reducir los daños relacionados con las drogas<\/em><\/p><p>Which option provides the most accurate revised version and justification?<\/p>", "options": ["Orientaciones en las que se describen las estructuras y los procesos mediante los cuales las entidades locales de Inglaterra deben colaborar para reducir los daños relacionados con las drogas , because outlining … is a present-participial clause postmodifying guidance . The Spanish specifying gerund is a syntactic anglicism, so a finite relative clause is more appropriate.", "Orientaciones, describiendo las estructuras y los procesos mediante los cuales las entidades locales de Inglaterra deben colaborar para reducir los daños relacionados con las drogas, because the comma converts the Spanish gerund into an acceptable modifier of the noun .", "Orientaciones describiendo las estructuras y los procesos mediante los cuales las entidades locales de Inglaterra deben colaborar para reducir los daños relacionados con las drogas, because describiendo is a predicative gerund that attributes a temporary process to the noun orientaciones .", "Al describir las estructuras y los procesos, las orientaciones indican cómo deben colaborar las entidades locales para reducir los daños relacionados con las drogas, because outlining … functions as an adverbial clause of time whose implicit subject is controlled by the subject of the main clause."], "correct": [0], "multi": false, "feedback": ""}, {"id": 30, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 5, "instruction": "", "promptHtml": "<p>Consider the cases of “gerundio” in the following sentence and choose the correct option below:<\/p><p><em>La mujer salió corriendo, siendo atendida por SAME en el barrio porteño de Belgrano.<\/em><\/p>", "options": ["It includes 2 questionable cases of “gerundio predicativo”.", "It includes a case of “gerundio” functioning as an adjunct (corriendo) and a questionable case of “gerundio de posterioridad” (siendo).", "It includes a case of “gerundio” functioning as an adjunct (corriendo) and a questionable case of “gerundio” in an absolute clause (siendo).", "It includes a case of anomalous “gerundio” specifying the manner of the action expressed by the finite verb “salir” and an anomalous case of “gerundio de posterioridad”."], "correct": [1], "multi": false, "feedback": ""}, {"id": 31, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 6, "instruction": "", "promptHtml": "<p>Considering the English sentence “Pipe in mouth, he strolled across the hall into the library” and its Spanish rendition “Con la pipa en la boca, se dirigió hasta la biblioteca”, which of the following statements holds true?<\/p>", "options": ["Both English and Spanish background Manner.", "Spanish omits all Manner and all Path information.", "Both English and Spanish foreground Path.", "Spanish omits Manner and only partially conveys Path information."], "correct": [3], "multi": false, "feedback": ""}, {"id": 32, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 7, "instruction": "", "promptHtml": "<p>Considering the sentence “The Pope’s plane has just landed” choose the best option below:<\/p>", "options": ["A translation such as “El avión del Papa acaba de aterrizar” including an inchoative periphrasis is adequate for the expression of recent anteriority.", "A structurally close translation such as “El avión del Papa ha justo aterrizado” is always the best option.", "A translation such as “El avión del Papa acaba de aterrizar” including an aspectual periphrasis is highly idiomatic in our Spanish variety.", "A translation such as “El avión del Papa aterrizó recién” including a Spanish preterite form is ungrammatical, as we need to resort to a perfect form."], "correct": [2], "multi": false, "feedback": ""}, {"id": 33, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 8, "instruction": "", "promptHtml": "<p>Consider the lexical aspect of the verb “fumar” in a)“Mi hermano empezó a fumar el verano pasado” and b)“Fumó dos atados de cigarrillos esa noche” and choose the correct option below:<\/p>", "options": ["Even when “fumar” can be elsewhere interpreted as denoting an atelic situation, its simple grammatical aspect in a) and the temporal adjunct in b) turns it into a telic situation.", "Even when “fumar” can be elsewhere interpreted as denoting an atelic situation, the time adverbial in a) and the use of Pretérito Perfecto Simple in b) turns it into a telic situation.", "Even when “fumar” can be elsewhere interpreted as denoting an atelic situation, the auxiliary verb in a) and the quantified direct object in b) contribute to its interpretation as a telic situation.", "Even when “fumar” can be elsewhere interpreted as denoting an atelic situation, the auxiliary verb in a) and the temporal adverbial in b) turns it into a telic situation."], "correct": [2], "multi": false, "feedback": ""}, {"id": 34, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 9, "instruction": "", "promptHtml": "<p>Considering the sentence “May the force be with you” and its translation as “Que la fuerza esté contigo”, choose the correct option below:<\/p>", "options": ["Both languages make use of verbs in subjunctive mood.", "In Spanish, this is a case of subjunctive mood in a dependent clause triggered by a semantic notion of demand.", "None of the options is correct.", "In English, it would be possible to place the modal verb after the subject with no change in meaning."], "correct": [2], "multi": false, "feedback": ""}, {"id": 35, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 10, "instruction": "", "promptHtml": "<p>Given the sentence “They claimed that the product was defective”, choose the correct option below: <\/p>", "options": ["the past form of the VP in the reported proposition does not necessarily mean that the product is no longer defective, the past form is required for ordinary backshifting reasons.", "“was” could be translated via a VP in “Pretérito Perfecto Simple” showing imperfective grammatical aspect with a continuous interpretation.", "the VP in the subordinate clause could be translated either by means of a preterite or a present tense, with no change in perspective.", "“was” could be translated via a VP in “Pretérito Imperfecto” showing imperfective grammatical aspect with a progressive interpretation."], "correct": [0], "multi": false, "feedback": ""}, {"id": 36, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 11, "instruction": "", "promptHtml": "<p>Consider the following sentence and its translation:<\/p>EN: A school bus carrying 29 students went off the road and down an embankment into a Pennsylvania creek on Monday morning. <p>SP: Un autobús escolar que transportaba a 29 estudiantes se salió de la carretera y cayó por un terraplén en un arroyo de Pensilvania el lunes por la mañana.<\/p><p>Now choose the correct option below:<\/p>", "options": ["None of the options is correct.", "English shows clause-chaining while Spanish shows clause-compacting.", "English expresses Motion and Manner in the verb root, in line with its typology.", "There is a simple motion event in English while Spanish presents a journey."], "correct": [0], "multi": false, "feedback": ""}, {"id": 37, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 12, "instruction": "", "promptHtml": "<p>Given the sentence “She limped down the hall into the living room” and its possible translation as “Cojeó por el pasillo hacia la sala”, choose the correct option below:<\/p>", "options": ["The Spanish version lacks Telicity as the preposition “hacia” fails to express the resultant change of location of the Figure denoted by “into”.", "In line with its typology, the Spanish version foregrounds Motion and Manner information in the verb.", "In English, there is an instance of a simple motion event and there is clause chaining.", "In Spanish “Cojeó” encodes Motion and Path while the NPs “el pasillo” and “la sala” encode Ground."], "correct": [0], "multi": false, "feedback": ""}, {"id": 38, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 13, "instruction": "", "promptHtml": "<p>Consider the English sentence:<br/>English source: <em>This implementation framework outlines the actions to be taken by the Member States, the WHO Regional Office for Europe and other key stakeholders.<br/><\/em>Which option provides the most adequate Spanish rendition and accurate analysis?<\/p>", "options": ["Este marco de implementación describe las acciones a adoptar por los Estados Miembros…, because Spanish regularly uses a + infinitive as the direct equivalent of any English infinitival postmodifier and it is a recommended option.", "Este marco de implementación describe las acciones para adoptar por los Estados Miembros…, because to be taken is an instance of the infinitive of purpose and para + infinitive preserves the restrictive function and passive interpretation of the English infinitival clause.", "Este marco de implementación describe las acciones adoptadas por los Estados Miembros…, because to be taken… is a passive infinitival clause postmodifying actions , and the Spanish past participle retains the prospective time reference of the English passive infinitive.", "Este marco de implementación describe las acciones que deben adoptar los Estados Miembros…, because to be taken … is a passive infinitival clause postmodifying actions and has a prospective, deontic interpretation. Spanish can avoid the gallicism a + infinitive through a finite relative clause that also expresses agency explicitly."], "correct": [3], "multi": false, "feedback": ""}, {"id": 39, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 14, "instruction": "", "promptHtml": "<p>Which option provides the most adequate Spanish translation and analysis of the following causative construction?<\/p><p><strong>She had the technician inspect the equipment.<\/strong><\/p>", "options": ["Le ordenó al técnico que revisara los equipos, because causative have necessarily presents the causer as exercising authority and giving the causee a direct order.", "Obligó al técnico a revisar los equipos, because have + noun phrase + bare infinitive foregrounds force and indicates that the causee acts against their will.", "Le encargó al técnico que revisara los equipos, because causative have presents the inspection as an arranged service or assigned responsibility. Spanish often uses a more specific lexical verb to make the interpersonal relationship explicit.", "Consiguió que el técnico revisara los equipos, because causative have indicates that the causer achieved the result through persuasion, effort or the creation of suitable conditions."], "correct": [2], "multi": false, "feedback": ""}, {"id": 40, "quizId": "parcial-2", "quizTitle": "Parcial 2 — Term Test 2", "group": "Exámenes", "num": 15, "instruction": "", "promptHtml": "<p>Which option provides the most adequate Spanish translation and grammatical analysis of the past-participial construction?<br/>English source: <em>The negotiations concluded, both parties issued a joint statement.<\/em><\/p>", "options": ["\"Las negociaciones fueron concluidas y ambas partes emitieron una declaración conjunta\" , because a finite coordinated clause preserves the backgrounded status and informational subordination of the English absolute construction.", "\"Concluyendo las negociaciones, ambas partes emitieron una declaración conjunta\", because the simple gerund expresses anteriority and presents the first event as completed before the event in the main clause.", "\"Concluidas las negociaciones, ambas partes emitieron una declaración conjunta\" , because English and Spanish allow absolute clauses headed by a past participle. The participial clause has its own subject, expresses anteriority, and shows gender and number agreement in Spanish.", "\"Habiendo concluido las negociaciones, ambas partes emitieron una declaración conjunta\", because the perfect gerund in Spanish preserves the absolute construction and the meaning of simultaneity with the event in the main clause."], "correct": [2], "multi": false, "feedback": ""}, {"id": 41, "quizId": "mock-exam", "quizTitle": "Exam Training — Mock Individual", "group": "Exámenes", "num": 1, "instruction": "", "promptHtml": "<p>Consider the sentence “No train tickets are sold here” you find on a sign posted at a train station, and choose the option below that offers a translation that is both grammatically correct and stylistically adequate:<\/p>", "options": ["Aquí boletos de tren no se venden.", "Aquí no son vendidos boletos de tren.", "Aquí no se venden boletos de tren.", "Aquí no se vende boletos de tren."], "correct": [2], "multi": false, "feedback": ""}, {"id": 42, "quizId": "mock-exam", "quizTitle": "Exam Training — Mock Individual", "group": "Exámenes", "num": 2, "instruction": "", "promptHtml": "<p>The instructions to register for a free workshop at University specify that “Those interested in participating should send an email by January 2027”, which of the following translations ensures clarity while preserving the original meaning and promoting inclusive communication?<\/p>", "options": ["Las personas interesadas en participar deberán enviar un mensaje de correo electrónico antes de enero de 2027.", "La comunidad interesada en participar deberá enviar un mensaje de correo electrónico antes de enero de 2027.", "Los interesados en participar deberán enviar un mensaje de correo electrónico antes de enero de 2027.", "Los que estén interesados en participar deberán enviar un mensaje de correo electrónico antes de enero de 2027."], "correct": [0], "multi": false, "feedback": ""}, {"id": 43, "quizId": "mock-exam", "quizTitle": "Exam Training — Mock Individual", "group": "Exámenes", "num": 3, "instruction": "", "promptHtml": "<p>Consider the sentence “He has never bathed in his life” and its translation as “Nunca se ha bañado en su vida”, and choose the correct option below:<\/p>", "options": ["In English, there’s a transitive verb and an implicit DO.", "In Spanish, there’s a transitive verb and an implicit DO.", "In English, we may add the optional reflexive pronoun “himself” right after the subject with no change in meaning.", "In Spanish, there’s a transitive verb and a clitic pronoun that encodes reciprocity."], "correct": [0], "multi": false, "feedback": ""}, {"id": 44, "quizId": "u1-act1", "quizTitle": "Unidad 1 — 1.1 Act. 1 (Translation Competence)", "group": "Unidades", "num": 1, "instruction": "", "promptHtml": "<p>Translation competence is best described as:<\/p>", "options": ["The coordinated activation of linguistic, strategic, instrumental, and evaluative subcompetences", "The ability to produce grammatically correct sentences in two languages", "Knowledge of contrastive grammar only", "Advanced bilingual proficiency"], "correct": [0], "multi": false, "feedback": ""}, {"id": 45, "quizId": "u1-act1", "quizTitle": "Unidad 1 — 1.1 Act. 1 (Translation Competence)", "group": "Unidades", "num": 2, "instruction": "", "promptHtml": "<p>In this unit, grammatical competence is primarily understood as:<\/p>", "options": ["A professional decision-making resource operating across the translation workflow", "Mastery of prescriptive rules, as this is what matters most", "A theoretical domain independent from translation practice", "Knowledge of verb tenses, as this is key in grammar"], "correct": [0], "multi": false, "feedback": ""}, {"id": 46, "quizId": "u1-act1", "quizTitle": "Unidad 1 — 1.1 Act. 1 (Translation Competence)", "group": "Unidades", "num": 3, "instruction": "", "promptHtml": "<p>Which of the following best illustrates conditional knowledge?<\/p>", "options": ["Choosing the longest available structure", "Selecting a grammatically correct structure based on genre, brief, and audience requirements", "Always following MT output", "Avoiding nominalizations in all contexts"], "correct": [1], "multi": false, "feedback": ""}, {"id": 47, "quizId": "u1-act1", "quizTitle": "Unidad 1 — 1.1 Act. 1 (Translation Competence)", "group": "Unidades", "num": 4, "instruction": "", "promptHtml": "<p>Corpus consultation strengthens translation practice because it:<\/p>", "options": ["Replaces grammatical competence", "Eliminates translator subjectivity", "Provides empirical evidence about frequency, register, and conventional usage", "Guarantees equivalence"], "correct": [2], "multi": false, "feedback": ""}, {"id": 48, "quizId": "u1-act1", "quizTitle": "Unidad 1 — 1.1 Act. 1 (Translation Competence)", "group": "Unidades", "num": 5, "instruction": "", "promptHtml": "<p>In corpus-based translation studies, explicitation refers to:<\/p>", "options": ["The partial loss of meaning in translation", "The tendency for translated texts to make implicit relations more explicit", "Terminological simplification", "Literal transfer of source-language structures"], "correct": [1], "multi": false, "feedback": ""}, {"id": 49, "quizId": "u1-act1", "quizTitle": "Unidad 1 — 1.1 Act. 1 (Translation Competence)", "group": "Unidades", "num": 6, "instruction": "", "promptHtml": "<p>Normalization in translated texts refers to:<\/p>", "options": ["Reduction of lexical density", "Correction of grammatical errors only", "Increased creativity in translation", "A tendency to conform to typical target-language norms and conventional patterns"], "correct": [3], "multi": false, "feedback": ""}, {"id": 50, "quizId": "u1-act1", "quizTitle": "Unidad 1 — 1.1 Act. 1 (Translation Competence)", "group": "Unidades", "num": 7, "instruction": "", "promptHtml": "<p>Interference occurs when:<\/p>", "options": ["A translator simplifies syntax", "A translator consults a corpus", "The translation brief requires plain language", "Source-language structures influence the target text in subtle ways"], "correct": [3], "multi": false, "feedback": ""}, {"id": 51, "quizId": "u1-act1", "quizTitle": "Unidad 1 — 1.1 Act. 1 (Translation Competence)", "group": "Unidades", "num": 8, "instruction": "", "promptHtml": "<p>During the analysis stage of the workflow, grammatical competence helps primarily with:<\/p>", "options": ["Terminology extraction only", "Structural disambiguation and identification of typological mismatches", "Eliminating stylistic variation", "Increasing text length"], "correct": [1], "multi": false, "feedback": ""}, {"id": 52, "quizId": "u1-act1", "quizTitle": "Unidad 1 — 1.1 Act. 1 (Translation Competence)", "group": "Unidades", "num": 9, "instruction": "", "promptHtml": "<p>During revision and post-editing, grammatical competence involves:<\/p>", "options": ["Ensuring that the text keeps the same structures as the original", "Correcting punctuation exclusively", "Evaluating whether formally correct structures are pragmatically aligned with the brief", "Rewriting the entire text, as that is a sign of good quality"], "correct": [2], "multi": false, "feedback": ""}, {"id": 53, "quizId": "u1-act1", "quizTitle": "Unidad 1 — 1.1 Act. 1 (Translation Competence)", "group": "Unidades", "num": 10, "instruction": "", "promptHtml": "<p>Why is corpus literacy considered ethically relevant in translation practice?<\/p>", "options": ["Because it guarantees equivalence", "Because it eliminates variation", "Because frequency equals correctness", "Because it allows translators to justify decisions using empirical evidence rather than intuition"], "correct": [3], "multi": false, "feedback": ""}, {"id": 54, "quizId": "u1-act2", "quizTitle": "Unidad 1 — 1.1 Act. 2 (Applying Translation Competence)", "group": "Unidades", "num": 1, "instruction": "", "promptHtml": "<p>A translator chooses a structurally dense Spanish rendering that mirrors the English nominal style because the client prioritizes terminological consistency across languages.<\/p><p>This decision illustrates:<\/p>", "options": ["Lack of stylistic awareness and Spanish rules", "Conditional knowledge operating within professional constraints", "Normalization, as the rendering will definitely have an impact on markedness", "Interference, since the priority should be using Spanish recurrent patterns"], "correct": [1], "multi": false, "feedback": ""}, {"id": 55, "quizId": "u1-act2", "quizTitle": "Unidad 1 — 1.1 Act. 2 (Applying Translation Competence)", "group": "Unidades", "num": 2, "instruction": "", "promptHtml": "<p>During revision, you encounter a sentence that is grammatically correct in Spanish but unusually explicit in subject repetition, even when the referent is clear, compared to typical Spanish informational prose.<\/p><p>From a contrastive perspective, this may indicate:<\/p>", "options": ["Interference from English subject-expression patterns influencing Spanish discourse conventions", "Explicitation motivated by clarity requirements", "A normalization strategy aimed at avoiding ambiguity", "A strategic decision to increase cohesion regardless of genre norms"], "correct": [0], "multi": false, "feedback": ""}, {"id": 56, "quizId": "u1-act2", "quizTitle": "Unidad 1 — 1.1 Act. 2 (Applying Translation Competence)", "group": "Unidades", "num": 3, "instruction": "", "promptHtml": "<p>A post-edited text replaces several passive constructions from MT output with active voice structures more typical of Spanish administrative discourse.<\/p><p>This intervention primarily reflects:<\/p>", "options": ["Workflow-sensitive grammatical competence aligned with genre expectations and communicative adequacy as defined by the brief", "A simplification strategy designed to reduce syntactic complexity independently of genre constraints", "Explicitation through the addition of overt agency in order to increase semantic transparency in all contexts", "A normalization strategy aimed at aligning the text with frequent target-language patterns regardless of communicative purpose"], "correct": [0], "multi": false, "feedback": ""}, {"id": 57, "quizId": "u1-act2", "quizTitle": "Unidad 1 — 1.1 Act. 2 (Applying Translation Competence)", "group": "Unidades", "num": 4, "instruction": "", "promptHtml": "<p>A translator consults a comparable corpus of institutional Spanish before deciding between<\/p><p>“…lo que resulta en…”<\/p><p>“…lo que se traduce en…”<\/p><p>The main competence activated here is:<\/p>", "options": ["Strategic competence aimed at compensating for lexical gaps in bilingual equivalence", "Linguistic competence focused primarily on grammatical well-formedness at sentence level", "Instrumental competence integrated with evaluative judgment about genre conventionality and register adequacy", "Terminological competence focused exclusively on semantic precision at the word level"], "correct": [2], "multi": false, "feedback": ""}, {"id": 58, "quizId": "u1-act2", "quizTitle": "Unidad 1 — 1.1 Act. 2 (Applying Translation Competence)", "group": "Unidades", "num": 5, "instruction": "", "promptHtml": "<p>A student argues: “Both Spanish options are grammatically correct, so either one is acceptable”.<\/p> <p>From the perspective of Unit 1.1, this reasoning is incomplete because:<\/p>", "options": ["Grammatical correctness alone does not guarantee adequacy across genres, audiences, and communicative purposes as defined by the translation brief", "Translation competence requires avoiding any structural variation between languages", "Corpus frequency should always override contextual considerations", "Stylistic variation is incompatible with professional translation"], "correct": [0], "multi": false, "feedback": ""}, {"id": 59, "quizId": "u1-act2", "quizTitle": "Unidad 1 — 1.1 Act. 2 (Applying Translation Competence)", "group": "Unidades", "num": 6, "instruction": "", "promptHtml": "<p>In a translation of a legal text, additional connectors are introduced to clarify logical relations that were implicit in the English source<\/p> <p>This tendency is best described as:<\/p>", "options": ["Explicitation understood as the systematic tendency to make implicit discourse relations overt in translated texts when justified by processing needs", "Normalization driven by prescriptive legal drafting conventions independently of discourse structure", "Interference resulting from over-interpretation of implicit semantic relations in the source text", "Simplification motivated by the reduction of clause length regardless of textual function"], "correct": [0], "multi": false, "feedback": ""}, {"id": 60, "quizId": "u1-act2", "quizTitle": "Unidad 1 — 1.1 Act. 2 (Applying Translation Competence)", "group": "Unidades", "num": 7, "instruction": "", "promptHtml": "<p>A translated Spanish text strongly conforms to conventional Spanish patterns and avoids marked or innovative structures, even where the source text is stylistically complex<\/p> <p>From a corpus-based perspective, this may reflect:<\/p>", "options": ["Normalization as a tendency in translated texts to conform to dominant target-language norms and conventional structures", "Interference caused by excessive reliance on source-language syntax", "Explicitation understood as the addition of semantic content beyond the source text", "Strategic compensation aimed at preserving stylistic density"], "correct": [0], "multi": false, "feedback": ""}, {"id": 61, "quizId": "u1-act2", "quizTitle": "Unidad 1 — 1.1 Act. 2 (Applying Translation Competence)", "group": "Unidades", "num": 8, "instruction": "", "promptHtml": "<p>An MT output is grammatically correct but reproduces English pre-modifying patterns too closely, resulting in unusual noun phrase ordering in Spanish<\/p> <p>Professional revision requires:<\/p>", "options": ["Increasing lexical density to compensate for structural differences between languages", "Accepting the structure if it does not violate prescriptive grammar and preserves semantic equivalence", "Identifying potential interference and restructuring according to Spanish discourse conventions, processing preferences, and genre expectations", "Replacing all complex noun phrases with verbal clauses regardless of communicative context"], "correct": [2], "multi": false, "feedback": ""}, {"id": 62, "quizId": "u1-act2", "quizTitle": "Unidad 1 — 1.1 Act. 2 (Applying Translation Competence)", "group": "Unidades", "num": 9, "instruction": "", "promptHtml": "<p>During drafting, a translator unpacks a dense English nominalization into a Spanish clause to improve readability in a public-facing document<\/p> <p>This reflects:<\/p>", "options": ["Conditional knowledge sensitive to communicative purpose, audience design, and genre-specific readability expectations", "A simplification strategy based exclusively on reducing lexical density and sentence length", "Explicitation through systematic expansion of semantic content", "Normalization understood as mechanical alignment with target-language frequency patterns"], "correct": [0], "multi": false, "feedback": ""}, {"id": 63, "quizId": "u1-act2", "quizTitle": "Unidad 1 — 1.1 Act. 2 (Applying Translation Competence)", "group": "Unidades", "num": 10, "instruction": "", "promptHtml": "<p>A translation brief prioritizes clarity and accessibility for a non-specialist audience. Several syntactically correct but dense structures are restructured accordingly<\/p> <p>This demonstrates:<\/p>", "options": ["Strategic competence overriding linguistic competence and prioritizing functional adequacy over formal equivalence", "Workflow-sensitive grammatical competence aligned with brief-driven adequacy and reader-oriented information design", "Instrumental competence focused primarily on terminological simplification rather than structural restructuring", "Interference caused by over-adaptation to target-language stylistic norms"], "correct": [1], "multi": false, "feedback": ""}, {"id": 64, "quizId": "u1-act4", "quizTitle": "Unidad 1 — 1.4 Act. 1 (Predicates & Arguments)", "group": "Unidades", "num": 1, "instruction": "Select the predicate functioning as predicator", "promptHtml": "<p>A tall handsome stranger entered the building.<\/p>", "options": ["entered", "A tall", "the building", "A tall handsome stranger"], "correct": [0], "multi": false, "feedback": ""}, {"id": 65, "quizId": "u1-act4", "quizTitle": "Unidad 1 — 1.4 Act. 1 (Predicates & Arguments)", "group": "Unidades", "num": 2, "instruction": "Select the predicate functioning as predicator", "promptHtml": "<p>It is snowing today.<\/p>", "options": ["today", "is snowing", "It", "It is"], "correct": [1], "multi": false, "feedback": ""}, {"id": 66, "quizId": "u1-act4", "quizTitle": "Unidad 1 — 1.4 Act. 1 (Predicates & Arguments)", "group": "Unidades", "num": 3, "instruction": "Select the predicate functioning as predicator", "promptHtml": "<p>They are building a new Hospital pavilion.<\/p>", "options": ["a new Hospital pavilion", "pavilion", "are building", "They"], "correct": [2], "multi": false, "feedback": ""}, {"id": 67, "quizId": "u1-act4", "quizTitle": "Unidad 1 — 1.4 Act. 1 (Predicates & Arguments)", "group": "Unidades", "num": 4, "instruction": "Select the predicate functioning as predicator", "promptHtml": "<p>Llovió mucho esta mañana.<\/p>", "options": ["mucho", "esta mañana", "Llovió", "Llovió mucho"], "correct": [2], "multi": false, "feedback": ""}, {"id": 68, "quizId": "u1-act4", "quizTitle": "Unidad 1 — 1.4 Act. 1 (Predicates & Arguments)", "group": "Unidades", "num": 5, "instruction": "Select the predicate functioning as predicator", "promptHtml": "<p>ICE agents arrested a few international students.<\/p>", "options": ["international students", "a few", "arrested", "ICE agents"], "correct": [2], "multi": false, "feedback": ""}, {"id": 69, "quizId": "u1-act4", "quizTitle": "Unidad 1 — 1.4 Act. 1 (Predicates & Arguments)", "group": "Unidades", "num": 6, "instruction": "Select the predicate functioning as predicator", "promptHtml": "<p>Dozens of Palestinians have died in protests<em>.<\/em><\/p>", "options": ["have died", "in protests", "Dozens of Palestinians", "Palestinians"], "correct": [0], "multi": false, "feedback": ""}, {"id": 70, "quizId": "u1-act4", "quizTitle": "Unidad 1 — 1.4 Act. 1 (Predicates & Arguments)", "group": "Unidades", "num": 7, "instruction": "Select the predicate functioning as predicator", "promptHtml": "<p>Dozens of Palestinians were shot to death by Israeli soldiers.<\/p>", "options": ["were shot", "by Israeli soldiers", "to death", "Dozens of Palestinians"], "correct": [0], "multi": false, "feedback": ""}, {"id": 71, "quizId": "u2-tf", "quizTitle": "Unidad 2 — True/False (Nouns & Adjectives as Modifiers)", "group": "Unidades", "num": 1, "instruction": "", "promptHtml": "<p>Ramon Garcia holds there is an implicit relationship between the pre-modifier and the head noun in Spanish.<\/p>", "options": ["Verdadero", "Falso"], "correct": [1], "multi": false, "feedback": ""}, {"id": 72, "quizId": "u2-tf", "quizTitle": "Unidad 2 — True/False (Nouns & Adjectives as Modifiers)", "group": "Unidades", "num": 2, "instruction": "", "promptHtml": "<p>The principle of end-weight is at play when longer structures (such as relative clauses and PPs of any type) are placed in post-modifying position.<\/p>", "options": ["Verdadero", "Falso"], "correct": [0], "multi": false, "feedback": ""}, {"id": 73, "quizId": "u2-tf", "quizTitle": "Unidad 2 — True/False (Nouns & Adjectives as Modifiers)", "group": "Unidades", "num": 3, "instruction": "", "promptHtml": "<p>Deverbal nouns normally require a specific preposition when they are complemented by a PP. <\/p>", "options": ["Verdadero", "Falso"], "correct": [0], "multi": false, "feedback": "Right! Here are some examples, we say “la abdicación a l trono de la reina de Holanda” (abdicar a algo); “la confianza en la medicina” (confiar en algo); “la preocupación por la inflación” (preocuparse por algo), \"mi arrepentimiento de haber salido\" (arrepentirse de algo), etc."}, {"id": 74, "quizId": "u2-tf", "quizTitle": "Unidad 2 — True/False (Nouns & Adjectives as Modifiers)", "group": "Unidades", "num": 4, "instruction": "", "promptHtml": "<p>If an adjective is postmodifying a noun in Spanish, then the former is restricting the meaning of the latter.<\/p>", "options": ["Verdadero", "Falso"], "correct": [0], "multi": false, "feedback": "Right! Spanish postmodification is typically associated with a restrictive interpretation, which means that the modifier serves to identify or delimit the referent of the noun (Ramón García, 2006)."}, {"id": 75, "quizId": "u2-tf", "quizTitle": "Unidad 2 — True/False (Nouns & Adjectives as Modifiers)", "group": "Unidades", "num": 5, "instruction": "", "promptHtml": "<p>The unmarked position for adjectives in English is postnominal, for example we say notary public, president elect, attorney general, court-martial, whisky sour, among others. <\/p>", "options": ["Verdadero", "Falso"], "correct": [1], "multi": false, "feedback": "Right! T he unmarked position is prenominal, but there are a few exceptional postpositive or postnominal adjectives (like the ones included) that represent a typological leak."}, {"id": 76, "quizId": "u2-tf", "quizTitle": "Unidad 2 — True/False (Nouns & Adjectives as Modifiers)", "group": "Unidades", "num": 6, "instruction": "", "promptHtml": "<p>Premodifying adjectives in Spanish can carry both descriptive and classifying meanings.<\/p>", "options": ["Verdadero", "Falso"], "correct": [1], "multi": false, "feedback": "Right! Premodifiers (that is those that occupy a prenominal marked position in Spanish) typically carry descriptive (evaluative/affective) not classifying meaning, e.g. “un pobre tipo”/”la luminosa habitación”"}, {"id": 77, "quizId": "u2-tf", "quizTitle": "Unidad 2 — True/False (Nouns & Adjectives as Modifiers)", "group": "Unidades", "num": 7, "instruction": "", "promptHtml": "<p>The NP “unos zapatos” has indefinite, non-generic and specific reference in both a) and b):<\/p><p>a) Necesita unos zapatos que se fabrican en Brasil.<\/p><p>b) Necesita unos zapatos que le queden cómodos.<\/p>", "options": ["Verdadero", "Falso"], "correct": [1], "multi": false, "feedback": "Right! In b) the verb “necesitar” in the main clause and the use of subjunctive mood in the subordinate nominal clause favors a non-specific interpretation: she does not need a particular type of shoes like those specified in a) but any type of comfortable footwear."}, {"id": 78, "quizId": "u2-tf", "quizTitle": "Unidad 2 — True/False (Nouns & Adjectives as Modifiers)", "group": "Unidades", "num": 8, "instruction": "", "promptHtml": "<p>In the sentence “A magician never reveals his secrets” the NP “A magician” has indefinite, specific and non-generic reference.<\/p>", "options": ["Verdadero", "Falso"], "correct": [1], "multi": false, "feedback": "Right! Although this NP has indefinite reference (for the indefinite article “a” is in use), it is non-specific and generic as it does not refer to a particular magician but to magicians in general understood as a kind, class or type."}, {"id": 79, "quizId": "u3-32", "quizTitle": "Unidad 3 — 3.2 MC Questionnaire", "group": "Unidades", "num": 1, "instruction": "", "promptHtml": "<p>In “It is essential that users study the manual thoroughly” and its Spanish rendition “Es esencial que los usuarios estudien el manual minuciosamente” there is a case of:<\/p>", "options": ["All of the options are correct.", "An expletive pronoun in English that merely fills the canonical preverbal subject slot.", "A notional subject in a non canonical position in the two languages.", "Subject extraposition in English and postponement in Spanish."], "correct": [0], "multi": false, "feedback": ""}, {"id": 80, "quizId": "u3-32", "quizTitle": "Unidad 3 — 3.2 MC Questionnaire", "group": "Unidades", "num": 2, "instruction": "", "promptHtml": "<p>Considering the cases “It’s raining” and “It’s freezing cold” and their Spanish translations “Llueve” and “Está helado”:<\/p>", "options": ["There are two cases of expletive subjects in English which are semantically empty and function as structural placeholders, and there are two cases of impersonal verbs in Spanish.", "All of the options are correct.", "There are two cases of subject extraposition in English.", "\"It\" functions as a notional, argumental subject in English, and there are cases of sujeto desinencial in Spanish."], "correct": [0], "multi": false, "feedback": ""}, {"id": 81, "quizId": "u3-32", "quizTitle": "Unidad 3 — 3.2 MC Questionnaire", "group": "Unidades", "num": 3, "instruction": "", "promptHtml": "<p>In “Se bañó” and “He bathed”<\/p>", "options": ["The two sentences include intransitive verbs.", "The two sentences include transitive verbs.", "There is a null object in English and an intransitive verb in Spanish.", "Subject and object in Spanish are co-referrential and there is an intransitive verb in English."], "correct": [1], "multi": false, "feedback": ""}, {"id": 82, "quizId": "u3-32", "quizTitle": "Unidad 3 — 3.2 MC Questionnaire", "group": "Unidades", "num": 4, "instruction": "", "promptHtml": "<p>Considering “They helped one another” and its Spanish rendition “Se ayudaron el uno al otro”:<\/p>", "options": ["There is an instance of a transitive verb in English together with the reciprocal pronoun “one another” and there is a case of an inherently pronominal verb in Spanish followed by the reinforcing expression “el uno al otro”.", "There is an instance of a transitive verb in English together with the reciprocal pronoun “one another” and a case of a transitive verb in Spanish with the clitic “se” and the reinforcing expression “el uno al otro”.", "All of the options are correct.", "There is a case of a ditransitive verb in English with the reinforcing expression “one another” and there is a case of a pronominal verb in Spanish with the clitic “se” with a stylistically marked value."], "correct": [1], "multi": false, "feedback": ""}, {"id": 83, "quizId": "u3-32", "quizTitle": "Unidad 3 — 3.2 MC Questionnaire", "group": "Unidades", "num": 5, "instruction": "", "promptHtml": "<p>In “Lucia y Ana se reunieron en la oficina”:<\/p>", "options": ["Subject and object are co-referrential.", "There is a case of a pronominal, intransitive verb.", "It is possible to use the reinforcing expressions “mutuamente”, “el uno al otro”.", "“Se” functions as a direct object."], "correct": [1], "multi": false, "feedback": ""}, {"id": 84, "quizId": "u3-32", "quizTitle": "Unidad 3 — 3.2 MC Questionnaire", "group": "Unidades", "num": 6, "instruction": "", "promptHtml": "<p>In “They hurt themselves while playing”:<\/p>", "options": ["The intransitive verb in English is a one place predicate.", "The presence of the reflexive pronoun “themselves” is obligatory.", "Subject and object are co-referrential.", "The verbal predicate requires an agent and an experiencer."], "correct": [2], "multi": false, "feedback": "You are right! but note that the option that reads \"The presence of the reflexive pronoun “themselves” is obligatory.\" is also correct"}, {"id": 85, "quizId": "u3-33", "quizTitle": "Unidad 3 — 3.3 MC Questionnaire", "group": "Unidades", "num": 1, "instruction": "", "promptHtml": "<p>Which of the following Spanish versions is more adequate and stylistically more frequent in an institutional context?<\/p><p>English source:<br/> More than fifty applications were received by the admissions office.<\/p>", "options": ["Más de cincuenta solicitudes fueron recibidas por la oficina de admisiones.", "Se recibieron más de cincuenta solicitudes por la oficina de admisiones.", "La oficina de admisiones recibió más de cincuenta solicitudes.", "Más de cincuenta solicitudes estaban siendo recibidas."], "correct": [2], "multi": false, "feedback": ""}, {"id": 86, "quizId": "u3-33", "quizTitle": "Unidad 3 — 3.3 MC Questionnaire", "group": "Unidades", "num": 2, "instruction": "", "promptHtml": "<p>Why is the following sentence interpreted as impersonal?<\/p><p><em>Se ayudó a los estudiantes durante el examen.<\/em><\/p>", "options": ["because the direct object is introduced by the preposition a", "because \"estudiantes\" functions as syntactic subject", "because the clause contains an adjectival passive", "because the verb agrees with \"estudiantes\""], "correct": [0], "multi": false, "feedback": ""}, {"id": 87, "quizId": "u3-33", "quizTitle": "Unidad 3 — 3.3 MC Questionnaire", "group": "Unidades", "num": 3, "instruction": "", "promptHtml": "<p>Which option best explains the contrast between the following two structures?<\/p><p><em>Se venden departamentos.<br/> Se vende este departamento.<\/em><\/p>", "options": ["only the first sentence contains a syntactic subject", "the first sentence is an adjectival passive", "the verb agrees with the syntactic subject in both cases", "the second sentence is impersonal"], "correct": [2], "multi": false, "feedback": ""}, {"id": 88, "quizId": "u3-33", "quizTitle": "Unidad 3 — 3.3 MC Questionnaire", "group": "Unidades", "num": 4, "instruction": "", "promptHtml": "<p>Which of the following is a typical characteristic of short passives in English?<\/p>", "options": ["They are less frequent than long passives", "They usually omit the agent", "They always include a by-phrase", "They are restricted to spoken language"], "correct": [1], "multi": false, "feedback": ""}, {"id": 89, "quizId": "u3-33", "quizTitle": "Unidad 3 — 3.3 MC Questionnaire", "group": "Unidades", "num": 5, "instruction": "", "promptHtml": "<p>Which of the following verbs typically resists passive formation?<\/p>", "options": ["design", "build", "classify", "have"], "correct": [3], "multi": false, "feedback": ""}, {"id": 90, "quizId": "u3-33", "quizTitle": "Unidad 3 — 3.3 MC Questionnaire", "group": "Unidades", "num": 6, "instruction": "", "promptHtml": "<p>Which passive construction is especially common in informal English?<\/p>", "options": ["participial passive", "impersonal passive", "reflexive passive", "get passive"], "correct": [3], "multi": false, "feedback": ""}, {"id": 91, "quizId": "u3-33", "quizTitle": "Unidad 3 — 3.3 MC Questionnaire", "group": "Unidades", "num": 7, "instruction": "", "promptHtml": "<p>Which are the two possible different interpretations of this sentence?<\/p>", "options": ["One is stative/adjectival and the other dynamic/eventive", "One is reciprocal and the other reflexive", "One is impersonal and the other existential", "One is active and the other passive"], "correct": [0], "multi": false, "feedback": ""}, {"id": 92, "quizId": "u3-33", "quizTitle": "Unidad 3 — 3.3 MC Questionnaire", "group": "Unidades", "num": 8, "instruction": "", "promptHtml": "<p>Which of the following sentences is an example of passive se?<\/p>", "options": ["Se entrevistó a los candidatos.", "Se arreglan pelotas de fútbol.", "Se vive bien aquí.", "Se trabaja mucho."], "correct": [1], "multi": false, "feedback": ""}, {"id": 93, "quizId": "u3-33", "quizTitle": "Unidad 3 — 3.3 MC Questionnaire", "group": "Unidades", "num": 9, "instruction": "", "promptHtml": "<p>Which sentence illustrates a passive construction based on the indirect object in English?<\/p>", "options": ["She was given an award.", "The problem was solved quickly.", "The system was updated.", "This house was built in 1987."], "correct": [0], "multi": false, "feedback": ""}, {"id": 94, "quizId": "u3-33", "quizTitle": "Unidad 3 — 3.3 MC Questionnaire", "group": "Unidades", "num": 10, "instruction": "", "promptHtml": "<p>Which of the following options best describes a major contrast between English and Spanish?<\/p>", "options": ["Spanish lacks impersonal constructions", "English uses participial passives more extensively across registers", "English avoids passive constructions completely", "Spanish never suppresses agency"], "correct": [1], "multi": false, "feedback": ""}, {"id": 95, "quizId": "u3-33", "quizTitle": "Unidad 3 — 3.3 MC Questionnaire", "group": "Unidades", "num": 11, "instruction": "", "promptHtml": "<p>Why is the following sentence generally discouraged in formal Spanish?<\/p><p><em>El problema está siendo estudiado.<\/em><\/p>", "options": ["because it’s considered an anglicism", "because Spanish strongly prefers active or se-constructions", "because it’s a literal translation of “The problem is being solved”", "All the options are correct"], "correct": [3], "multi": false, "feedback": ""}, {"id": 96, "quizId": "u6-62", "quizTitle": "Unidad 6 — 6.2 Semantic Entities", "group": "Unidades", "num": 1, "instruction": "Take a look at the underlined linguistic expression and select the semantic meaning(s) it encodes.", "promptHtml": "<p><em>I think you should <u>go<\/u> to the doctor's.<\/em><\/p>", "options": ["Motion", "Ground", "Manner", "Figure", "Path"], "correct": [0], "multi": false, "feedback": "Considering the DEICTIC COMPONENTS OF PATH, we could say that the verb \"go\" also encodes directionality: \"in a direction other than toward the speaker\""}, {"id": 97, "quizId": "u6-62", "quizTitle": "Unidad 6 — 6.2 Semantic Entities", "group": "Unidades", "num": 2, "instruction": "Take a look at the underlined linguistic expression and select the semantic meaning(s) it encodes.", "promptHtml": "<p><em>She came <u>striding<\/u> along to meet me.<\/em><\/p>", "options": ["Motion", "Path", "Manner", "Figure", "Ground"], "correct": [0, 2], "multi": true, "feedback": ""}, {"id": 98, "quizId": "u6-62", "quizTitle": "Unidad 6 — 6.2 Semantic Entities", "group": "Unidades", "num": 3, "instruction": "Take a look at the underlined linguistic expression and select the semantic meaning(s) it encodes.", "promptHtml": "<p><em>As the actors <u>exited<\/u> the stage the lights went <\/em><em>on.<\/em><\/p>", "options": ["Motion", "Path", "Manner", "Figure", "Ground"], "correct": [0, 1], "multi": true, "feedback": ""}, {"id": 99, "quizId": "u6-62", "quizTitle": "Unidad 6 — 6.2 Semantic Entities", "group": "Unidades", "num": 4, "instruction": "Take a look at the underlined linguistic expression and select the semantic meaning(s) it encodes.", "promptHtml": "<p><em>As <u>the actors<\/u> exited the stage the lights went <\/em><em>on.<\/em><\/p>", "options": ["Manner", "Path", "Ground", "Motion", "Figure"], "correct": [4], "multi": true, "feedback": ""}, {"id": 100, "quizId": "u6-62", "quizTitle": "Unidad 6 — 6.2 Semantic Entities", "group": "Unidades", "num": 5, "instruction": "Take a look at the underlined linguistic expression and select the semantic meaning(s) it encodes.", "promptHtml": "<p><em>As the actors exited <u>the stage<\/u> the lights went <\/em><em>on.<\/em><\/p>", "options": ["Figure", "Path", "Motion", "Ground", "Manner"], "correct": [3], "multi": true, "feedback": ""}, {"id": 101, "quizId": "u6-62", "quizTitle": "Unidad 6 — 6.2 Semantic Entities", "group": "Unidades", "num": 6, "instruction": "Take a look at the underlined linguistic expression and select the semantic meaning(s) it encodes.", "promptHtml": "<p><em>As the actors got <u>off<\/u> the stage, the lights <\/em><em>went on.<\/em><\/p>", "options": ["Ground", "Path", "Motion", "Figure", "Manner"], "correct": [1], "multi": true, "feedback": ""}, {"id": 102, "quizId": "u6-62", "quizTitle": "Unidad 6 — 6.2 Semantic Entities", "group": "Unidades", "num": 7, "instruction": "Take a look at the underlined linguistic expression and select the semantic meaning(s) it encodes.", "promptHtml": "<p><em>She <u>wandered<\/u> aimlessly around the streets.<\/em><\/p>", "options": ["Figure", "Ground", "Path", "Manner", "Motion"], "correct": [3, 4], "multi": true, "feedback": ""}, {"id": 103, "quizId": "u6-62", "quizTitle": "Unidad 6 — 6.2 Semantic Entities", "group": "Unidades", "num": 8, "instruction": "Take a look at the underlined linguistic expression and select the semantic meaning(s) it encodes.", "promptHtml": "<p><em>She wandered aimlessly <u>around<\/u> the streets.<\/em><\/p>", "options": ["Manner", "Figure", "Path", "Motion", "Ground"], "correct": [2], "multi": true, "feedback": ""}, {"id": 104, "quizId": "u6-62", "quizTitle": "Unidad 6 — 6.2 Semantic Entities", "group": "Unidades", "num": 9, "instruction": "Take a look at the underlined linguistic expression and select the semantic meaning(s) it encodes.", "promptHtml": "<p><em>He <u>boxed<\/u> all what was left on the desk.<\/em><\/p>", "options": ["Path", "Motion", "Ground", "Figure", "Manner"], "correct": [1, 2], "multi": true, "feedback": ""}, {"id": 105, "quizId": "u6-62", "quizTitle": "Unidad 6 — 6.2 Semantic Entities", "group": "Unidades", "num": 10, "instruction": "Take a look at the underlined linguistic expression and select the semantic meaning(s) it encodes.", "promptHtml": "<p><em>He was grabbed from behind and <u>propelled<\/u> <\/em><em>through the door.<\/em><\/p>", "options": ["Motion", "Ground", "Figure", "Manner", "Path"], "correct": [0, 3], "multi": true, "feedback": ""}];
+
+    const STORAGE_KEY = "gc-mc-progress-v1";
+    const THEME_KEY = "gc-color-scheme";
+    const LETTERS = ["a", "b", "c", "d", "e", "f"];
+
+    // State
+    let activeFilter = "all"; // "all" | "exams" | "wrong" | "unanswered" | quizId
+    let mode = "practice"; // "practice" | "study"
+    let view = "list"; // "list" | "card"
+    let searchQuery = "";
+    let instantCheck = true;
+    let shuffleQ = false;
+    let shuffleO = false;
+    let shuffleSeed = 1;
+    let cardIndex = 0;
+
+    // Progress map: { [questionId]: { selected: number[], checked: boolean, isCorrect: boolean } }
+    let progress = loadProgress();
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (_) {}
+    }
+
+    // Seeded deterministic shuffle for stable re-renders
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function shuffleArray(arr, seed) {
+      const out = arr.slice();
+      const rand = mulberry32(seed);
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    }
+
+    // Theme management (follows dark-mode & dark-mode-toggle guides)
+    const themeMeta = document.querySelector('meta[name="color-scheme"]');
+    const systemMql = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function updateSystemThemeLabel() {
+      const label = document.getElementById("theme-system-label");
+      label.textContent = systemMql.matches ? "Sistema (Oscuro)" : "Sistema (Claro)";
+    }
+
+    function syncThemeUI() {
+      let stored = null;
+      try {
+        stored = localStorage.getItem(THEME_KEY);
+      } catch (_) {}
+      const val = stored === "light" || stored === "dark" ? stored : "system";
+      themeMeta.content = val === "system" ? "light dark" : val;
+      document.querySelectorAll('input[name="theme"]').forEach((inp) => {
+        inp.checked = inp.value === val;
+      });
+      updateSystemThemeLabel();
+    }
+
+    document.querySelectorAll('input[name="theme"]').forEach((inp) => {
+      inp.addEventListener("change", () => {
+        const v = inp.value;
+        try {
+          if (v === "system") {
+            localStorage.removeItem(THEME_KEY);
+          } else {
+            localStorage.setItem(THEME_KEY, v);
+          }
+        } catch (_) {}
+        themeMeta.content = v === "system" ? "light dark" : v;
+      });
+    });
+
+    systemMql.addEventListener("change", updateSystemThemeLabel);
+    window.addEventListener("storage", (e) => {
+      if (e.key === THEME_KEY) syncThemeUI();
+      if (e.key === STORAGE_KEY) {
+        progress = loadProgress();
+        renderAll();
+      }
+    });
+
+    // Close settings menu on outside click or Escape
+    const settingsMenu = document.getElementById("settings-menu");
+    document.addEventListener("click", (e) => {
+      if (settingsMenu.open && !settingsMenu.contains(e.target)) {
+        settingsMenu.open = false;
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && settingsMenu.open) {
+        settingsMenu.open = false;
+      }
+    });
+
+    // Helpers
+    function arraysEqual(a, b) {
+      if (a.length !== b.length) return false;
+      const sa = [...a].sort((x, y) => x - y);
+      const sb = [...b].sort((x, y) => x - y);
+      return sa.every((v, i) => v === sb[i]);
+    }
+
+    function stripTags(html) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      return (tmp.textContent || "").toLowerCase();
+    }
+
+    // Build quiz metadata list preserving order
+    const QUIZZES = [];
+    const seenQuiz = new Set();
+    for (const q of QUESTIONS) {
+      if (!seenQuiz.has(q.quizId)) {
+        seenQuiz.add(q.quizId);
+        QUIZZES.push({ id: q.quizId, title: q.quizTitle, group: q.group });
+      }
+    }
+
+    function getFilteredQuestions() {
+      let list = QUESTIONS.filter((q) => {
+        if (activeFilter === "all") return true;
+        if (activeFilter === "exams") return q.group === "Exámenes";
+        if (activeFilter === "wrong") {
+          const st = progress[q.id];
+          return st && st.checked && !st.isCorrect;
+        }
+        if (activeFilter === "unanswered") {
+          const st = progress[q.id];
+          return !st || !st.checked;
+        }
+        return q.quizId === activeFilter;
+      });
+
+      const sq = searchQuery.trim().toLowerCase();
+      if (sq) {
+        list = list.filter((q) => {
+          const hay =
+            stripTags(q.promptHtml) +
+            " " +
+            q.options.join(" ").toLowerCase() +
+            " " +
+            q.quizTitle.toLowerCase() +
+            " " +
+            (q.instruction || "").toLowerCase() +
+            " " +
+            (q.feedback || "").toLowerCase();
+          return hay.includes(sq);
+        });
+      }
+
+      if (shuffleQ) {
+        list = shuffleArray(list, shuffleSeed * 997 + list.length);
+      }
+      return list;
+    }
+
+    function getFilterTitle() {
+      if (activeFilter === "all") return "Todas las preguntas";
+      if (activeFilter === "exams") return "Solo Exámenes (Final + Parciales + Mock)";
+      if (activeFilter === "wrong") return "Preguntas falladas para repasar";
+      if (activeFilter === "unanswered") return "Preguntas sin responder";
+      const found = QUIZZES.find((z) => z.id === activeFilter);
+      return found ? found.title : "Preguntas";
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById("sidebar-nav");
+      nav.textContent = "";
+
+      const wrongCount = QUESTIONS.filter((q) => progress[q.id]?.checked && !progress[q.id]?.isCorrect).length;
+      const unansCount = QUESTIONS.filter((q) => !progress[q.id]?.checked).length;
+      const examsCount = QUESTIONS.filter((q) => q.group === "Exámenes").length;
+
+      function addHeading(text) {
+        const h = document.createElement("div");
+        h.className = "nav-section-title";
+        h.textContent = text;
+        nav.appendChild(h);
+      }
+
+      function addBtn(id, label, badgeText, extraBadgeClass) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-btn";
+        if (activeFilter === id) btn.setAttribute("aria-current", "true");
+        const spanL = document.createElement("span");
+        spanL.className = "label-txt";
+        spanL.textContent = label;
+        spanL.title = label;
+        const badge = document.createElement("span");
+        badge.className = "nav-badge" + (extraBadgeClass ? " " + extraBadgeClass : "");
+        badge.textContent = badgeText;
+        btn.append(spanL, badge);
+        btn.addEventListener("click", () => {
+          activeFilter = id;
+          cardIndex = 0;
+          if (window.matchMedia("(max-width: 900px)").matches) {
+            document.getElementById("sidebar-drawer").open = false;
+          }
+          renderAll();
+        });
+        nav.appendChild(btn);
+      }
+
+      addHeading("General");
+      addBtn("all", "Todas las preguntas", String(QUESTIONS.length));
+      addBtn("exams", "Solo Exámenes", String(examsCount));
+      addBtn("wrong", "Falladas", String(wrongCount), wrongCount > 0 ? "has-err" : "");
+      addBtn("unanswered", "Sin responder", String(unansCount));
+
+      for (const grp of ["Exámenes", "Unidades"]) {
+        addHeading(grp);
+        for (const z of QUIZZES.filter((x) => x.group === grp)) {
+          const qs = QUESTIONS.filter((q) => q.quizId === z.id);
+          const ok = qs.filter((q) => progress[q.id]?.checked && progress[q.id]?.isCorrect).length;
+          const badge = ok > 0 ? `${ok}/${qs.length}` : String(qs.length);
+          addBtn(z.id, z.title, badge);
+        }
+      }
+    }
+
+    function renderStats(list) {
+      document.getElementById("current-title").textContent = getFilterTitle();
+
+      const total = list.length;
+      let checked = 0;
+      let correct = 0;
+      let wrong = 0;
+      for (const q of list) {
+        const st = progress[q.id];
+        if (st?.checked) {
+          checked++;
+          if (st.isCorrect) correct++;
+          else wrong++;
+        }
+      }
+
+      const chips = document.getElementById("stats-chips");
+      chips.textContent = "";
+      const mkChip = (txt, cls) => {
+        const s = document.createElement("span");
+        s.className = "chip" + (cls ? " " + cls : "");
+        s.textContent = txt;
+        chips.appendChild(s);
+      };
+      mkChip(`${total} preguntas`);
+      if (mode === "practice") {
+        mkChip(`✓ ${correct} bien`, "ok");
+        mkChip(`✗ ${wrong} mal`, "err");
+        if (checked > 0) {
+          const acc = Math.round((correct / checked) * 100);
+          mkChip(`${acc}% acierto`);
+        }
+      } else {
+        mkChip("Modo repaso (claves visibles)", "ok");
+      }
+
+      const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+      const bar = document.getElementById("progress-bar");
+      bar.max = Math.max(total, 1);
+      bar.value = checked;
+      document.getElementById("progress-pct").textContent = `${pct}%`;
+
+      document.getElementById("btn-reshuffle").hidden = !(shuffleQ || shuffleO);
+    }
+
+    function buildQuestionCard(q, displayPos, totalInList) {
+      const st = progress[q.id] || { selected: [], checked: false, isCorrect: false };
+      const reveal = mode === "study" || st.checked;
+
+      const card = document.createElement("article");
+      card.className = "q-card";
+      if (mode === "practice" && st.checked) {
+        card.classList.add(st.isCorrect ? "state-correct" : "state-wrong");
+      }
+
+      // Header
+      const header = document.createElement("div");
+      header.className = "q-header";
+      const meta = document.createElement("div");
+      meta.className = "q-meta";
+
+      const tag = document.createElement("span");
+      tag.className = "q-tag";
+      tag.textContent = q.quizTitle;
+      meta.appendChild(tag);
+
+      if (q.multi) {
+        const mtag = document.createElement("span");
+        mtag.className = "q-multi-tag";
+        mtag.textContent = "Selección múltiple";
+        meta.appendChild(mtag);
+      }
+
+      const numSpan = document.createElement("span");
+      numSpan.textContent = `Pregunta ${displayPos} de ${totalInList} (N.º ${q.num} del cuestionario)`;
+      header.append(meta, numSpan);
+      card.appendChild(header);
+
+      if (q.instruction) {
+        const inst = document.createElement("div");
+        inst.className = "q-instruction";
+        inst.textContent = q.instruction;
+        card.appendChild(inst);
+      }
+
+      // Prompt (pre-sanitized semantic HTML from trusted build dataset)
+      const promptEl = document.createElement("div");
+      promptEl.className = "q-prompt";
+      promptEl.innerHTML = q.promptHtml;
+      card.appendChild(promptEl);
+
+      // Options order
+      let order = q.options.map((_, i) => i);
+      if (shuffleO) {
+        order = shuffleArray(order, shuffleSeed * 313 + q.id * 17);
+      }
+
+      const fs = document.createElement("fieldset");
+      fs.className = "options-fieldset";
+      const leg = document.createElement("legend");
+      leg.className = "sr-only";
+      leg.textContent = `Opciones para pregunta ${displayPos}`;
+      fs.appendChild(leg);
+
+      order.forEach((origIdx, visualIdx) => {
+        const lbl = document.createElement("label");
+        lbl.className = "opt-label";
+
+        const isSelected = st.selected.includes(origIdx);
+        const isCorrectOpt = q.correct.includes(origIdx);
+
+        if (reveal) {
+          if (mode === "study") {
+            if (isCorrectOpt) lbl.classList.add("opt-correct");
+          } else {
+            if (isCorrectOpt && isSelected) lbl.classList.add("opt-correct");
+            else if (isCorrectOpt && !isSelected) lbl.classList.add("opt-missed");
+            else if (!isCorrectOpt && isSelected) lbl.classList.add("opt-wrong");
+          }
+        }
+
+        const inp = document.createElement("input");
+        inp.type = q.multi ? "checkbox" : "radio";
+        inp.name = `q-${q.id}`;
+        inp.value = String(origIdx);
+        inp.className = "fallback-ctrl";
+        inp.checked = mode === "study" ? isCorrectOpt : isSelected;
+        inp.disabled = mode === "study" || st.checked;
+
+        inp.addEventListener("change", () => {
+          const cur = progress[q.id] || { selected: [], checked: false, isCorrect: false };
+          if (q.multi) {
+            const set = new Set(cur.selected);
+            if (inp.checked) set.add(origIdx);
+            else set.delete(origIdx);
+            cur.selected = [...set];
+          } else {
+            cur.selected = [origIdx];
+            if (instantCheck) {
+              cur.checked = true;
+              cur.isCorrect = arraysEqual(cur.selected, q.correct);
+            }
+          }
+          progress[q.id] = cur;
+          saveProgress();
+          renderAll();
+        });
+
+        const letter = document.createElement("span");
+        letter.className = "opt-letter";
+        letter.textContent = `${LETTERS[visualIdx] || visualIdx + 1}.`;
+
+        const textSpan = document.createElement("span");
+        textSpan.className = "opt-text";
+        textSpan.textContent = q.options[origIdx];
+
+        lbl.append(inp, letter, textSpan);
+        fs.appendChild(lbl);
+      });
+
+      card.appendChild(fs);
+
+      // Feedback banner
+      if (reveal) {
+        const fb = document.createElement("div");
+        const correctTexts = q.correct.map((ci) => q.options[ci]);
+
+        if (mode === "study") {
+          fb.className = "q-feedback ok";
+          const title = document.createElement("strong");
+          title.textContent = q.correct.length > 1
+            ? `Respuestas correctas: ${correctTexts.join(" · ")}`
+            : "Respuesta correcta resaltada en verde.";
+          fb.appendChild(title);
+        } else {
+          fb.className = "q-feedback " + (st.isCorrect ? "ok" : "err");
+          const title = document.createElement("strong");
+          if (st.isCorrect) {
+            title.textContent = "✓ ¡Correcto!";
+          } else {
+            title.textContent = q.correct.length > 1
+              ? `✗ Incorrecto. Correctas: ${correctTexts.join(" · ")}`
+              : "✗ Incorrecto. La opción correcta quedó marcada en verde.";
+          }
+          fb.appendChild(title);
+        }
+
+        if (q.feedback) {
+          const extra = document.createElement("div");
+          extra.className = "fb-extra";
+          extra.textContent = q.feedback;
+          fb.appendChild(extra);
+        }
+        card.appendChild(fb);
+      }
+
+      // Footer buttons in practice mode
+      if (mode === "practice") {
+        const footer = document.createElement("div");
+        footer.className = "q-footer";
+
+        if (!st.checked) {
+          const needsManualBtn = q.multi || !instantCheck;
+          if (needsManualBtn) {
+            const checkBtn = document.createElement("button");
+            checkBtn.type = "button";
+            checkBtn.className = "btn btn-primary";
+            checkBtn.textContent = "Comprobar";
+            checkBtn.disabled = st.selected.length === 0;
+            checkBtn.addEventListener("click", () => {
+              const cur = progress[q.id] || { selected: [], checked: false, isCorrect: false };
+              cur.checked = true;
+              cur.isCorrect = arraysEqual(cur.selected, q.correct);
+              progress[q.id] = cur;
+              saveProgress();
+              renderAll();
+            });
+            footer.appendChild(checkBtn);
+          }
+
+          const revealBtn = document.createElement("button");
+          revealBtn.type = "button";
+          revealBtn.className = "btn";
+          revealBtn.textContent = "Mostrar respuesta";
+          revealBtn.addEventListener("click", () => {
+            progress[q.id] = { selected: st.selected || [], checked: true, isCorrect: false };
+            saveProgress();
+            renderAll();
+          });
+          footer.appendChild(revealBtn);
+        } else {
+          const retryBtn = document.createElement("button");
+          retryBtn.type = "button";
+          retryBtn.className = "btn";
+          retryBtn.textContent = "Volver a intentar";
+          retryBtn.addEventListener("click", () => {
+            delete progress[q.id];
+            saveProgress();
+            renderAll();
+          });
+          footer.appendChild(retryBtn);
+        }
+        card.appendChild(footer);
+      }
+
+      return card;
+    }
+
+    function renderQuestions(list) {
+      const container = document.getElementById("questions-container");
+      const oneNav = document.getElementById("one-by-one-top");
+      container.textContent = "";
+
+      if (list.length === 0) {
+        oneNav.hidden = true;
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent =
+          activeFilter === "wrong"
+            ? "¡No tenés preguntas falladas en este momento!"
+            : "No se encontraron preguntas con ese filtro o búsqueda.";
+        container.appendChild(empty);
+        return;
+      }
+
+      if (view === "card") {
+        cardIndex = Math.max(0, Math.min(cardIndex, list.length - 1));
+        oneNav.hidden = false;
+        document.getElementById("card-counter").textContent = `${cardIndex + 1} / ${list.length}`;
+        document.getElementById("btn-prev").disabled = cardIndex === 0;
+        document.getElementById("btn-next").disabled = cardIndex === list.length - 1;
+        container.appendChild(buildQuestionCard(list[cardIndex], cardIndex + 1, list.length));
+      } else {
+        oneNav.hidden = true;
+        const frag = document.createDocumentFragment();
+        list.forEach((q, idx) => {
+          frag.appendChild(buildQuestionCard(q, idx + 1, list.length));
+        });
+        container.appendChild(frag);
+      }
+    }
+
+    function renderAll() {
+      const list = getFilteredQuestions();
+      renderSidebar();
+      renderStats(list);
+      renderQuestions(list);
+    }
+
+    // Event bindings
+    document.getElementById("mode-practice").addEventListener("click", () => {
+      mode = "practice";
+      document.getElementById("mode-practice").setAttribute("aria-pressed", "true");
+      document.getElementById("mode-study").setAttribute("aria-pressed", "false");
+      renderAll();
+    });
+
+    document.getElementById("mode-study").addEventListener("click", () => {
+      mode = "study";
+      document.getElementById("mode-practice").setAttribute("aria-pressed", "false");
+      document.getElementById("mode-study").setAttribute("aria-pressed", "true");
+      renderAll();
+    });
+
+    document.getElementById("view-list").addEventListener("click", () => {
+      view = "list";
+      document.getElementById("view-list").setAttribute("aria-pressed", "true");
+      document.getElementById("view-card").setAttribute("aria-pressed", "false");
+      renderAll();
+    });
+
+    document.getElementById("view-card").addEventListener("click", () => {
+      view = "card";
+      cardIndex = 0;
+      document.getElementById("view-list").setAttribute("aria-pressed", "false");
+      document.getElementById("view-card").setAttribute("aria-pressed", "true");
+      renderAll();
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      cardIndex = 0;
+      renderAll();
+    });
+
+    document.getElementById("opt-instant").addEventListener("change", (e) => {
+      instantCheck = e.target.checked;
+      renderAll();
+    });
+
+    document.getElementById("opt-shuffle-q").addEventListener("change", (e) => {
+      shuffleQ = e.target.checked;
+      cardIndex = 0;
+      renderAll();
+    });
+
+    document.getElementById("opt-shuffle-o").addEventListener("change", (e) => {
+      shuffleO = e.target.checked;
+      renderAll();
+    });
+
+    document.getElementById("btn-reshuffle").addEventListener("click", () => {
+      shuffleSeed = Math.floor(Math.random() * 100000) + 1;
+      cardIndex = 0;
+      renderAll();
+    });
+
+    document.getElementById("btn-reset-view").addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      for (const q of list) delete progress[q.id];
+      saveProgress();
+      cardIndex = 0;
+      renderAll();
+    });
+
+    document.getElementById("btn-reset-all").addEventListener("click", () => {
+      if (confirm("¿Seguro que querés borrar todo tu progreso guardado?")) {
+        progress = {};
+        saveProgress();
+        cardIndex = 0;
+        settingsMenu.open = false;
+        renderAll();
+      }
+    });
+
+    document.getElementById("btn-print").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (cardIndex > 0) {
+        cardIndex--;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      if (cardIndex < list.length - 1) {
+        cardIndex++;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (view !== "card") return;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.key === "ArrowLeft") document.getElementById("btn-prev").click();
+      if (e.key === "ArrowRight") document.getElementById("btn-next").click();
+    });
+
+    // Collapse filter drawer on mobile by default so questions appear immediately
+    const drawerEl = document.getElementById("sidebar-drawer");
+    const mobileMql = window.matchMedia("(max-width: 900px)");
+    function syncDrawerForViewport() {
+      drawerEl.open = !mobileMql.matches;
+    }
+    mobileMql.addEventListener("change", syncDrawerForViewport);
+    syncDrawerForViewport();
+
+    // Init
+    syncThemeUI();
+    renderAll();
+  </script>
+</body>
+</html>
